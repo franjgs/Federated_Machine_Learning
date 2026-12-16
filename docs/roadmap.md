@@ -1,41 +1,17 @@
-# Hoja de ruta del TFG
+# Hoja de ruta del desarrollo
 
-## Objetivo fundamental
+![Hoja de ruta de desarrollo de la plataforma](figures/development_roadmap.png)
 
-Entregar a Paula una plataforma local, funcional, reproducible y bien documentada para investigar clasificación de lesiones y una simulación federada. El TFG comprende comprender, evaluar y extender de forma acotada esta base con supervisión académica. La plataforma no es un sistema clínico desplegado ni una red federada segura.
+La figura resume la plataforma disponible, las líneas fundamentales de investigación y las extensiones opcionales. La privacidad y la evolución hacia una arquitectura distribuida hospital-edge son objetivos fundamentales, no extensiones; todavía requieren diseño, desarrollo y evaluación.
 
-## Objetivos fundamentales de la plataforma
+## Líneas fundamentales pendientes
 
-1. Preparar el entorno Conda, cargar HAM10000 local y reproducir verificaciones ligeras desde el [README](../README.md).
-2. Entender el contrato de los extractores handcrafted, deep y fusion, el contenido/versión de cachés y el registro de fallos.
-3. Garantizar particiones reproducibles agrupadas por `lesion_id`; el tamaño seed es aproximado por el tamaño de grupos enteros.
-4. Comprender SGD logístico incremental, MLP disponible, escenarios de entrenamiento, agregación, normalización, métricas y selección solo con validación.
-5. Poder repetir una corrida con configuración/commit versionados, conocer qué artefactos generará y reportar límites y resultados negativos.
-6. Describir explícitamente el alcance simulado y los requisitos de privacidad sin presentar mecanismos no implementados como garantías.
+La plataforma incluye HAM10000, extractores modulares, regresión logística binaria, simulación federada y protocolo experimental. La evaluación de clasificadores y FL, la protección de datos/modelos y la comunicación hospital-edge requieren más investigación y desarrollo. La arquitectura actual sigue siendo de un proceso, sin transporte real, agregación segura ni garantías formales de privacidad. Consulta los [requisitos de privacidad](methodology/federated_architecture.md) y los [primeros pasos](../README.md).
 
-## Estado y deuda conocida
+## Estado y limitaciones de resultados
 
-- Esta rama corrige la selección seed/pool que invertía los índices de `StratifiedGroupKFold.split()` y añade pruebas de regresión para seed menor/mayor al 50 %, tamaño aproximado, cobertura, clases, disjunción y reproducibilidad.
-- Los informes binarios previos se conservan como **históricos**. Usaron 6.423 imágenes en seed y 530 en pool al solicitar `seed_size=500`, debido al error de asignación. Además, la caché handcrafted histórica carecía de manifiesto y registro individual de las 87 exclusiones. No deben interpretarse como resultados de la partición prevista ni como resultado definitivo.
-- El smoke test balanceado de 350 imágenes permanece preliminar e histórico; no representa la distribución HAM10000 y también precede a esta corrección de particiones.
-- No se recalculan características ni se repiten experimentos completos en esta revisión.
+- La selección seed/pool ya está corregida y cuenta con pruebas de regresión para tamaños objetivo por debajo y por encima del 50 %.
+- Los informes binarios existentes son **históricos**: usaron 6.423 imágenes en seed y 530 en pool pese a solicitar `seed_size=500`. También dependen de una caché handcrafted sin manifiesto y sin registro individual de sus 87 exclusiones. No representan la partición prevista ni son resultados definitivos.
+- El smoke test balanceado de 350 imágenes es preliminar e histórico; no refleja la distribución original de HAM10000.
 
-## Trabajo de TFG posible después de la entrega
-
-Paula puede acordar con su dirección una pregunta y alcance acotados, por ejemplo:
-
-- Investigar la procedencia de la caché legacy y decidir si los datos/recursos permiten una extracción y réplica trazables.
-- Estudiar sensibilidad de hiperparámetros del clasificador con validación y particiones agrupadas, sin consultar test para seleccionar.
-- Comparar las siete clases originales o una tarea binaria clínicamente justificada.
-- Analizar heterogeneidad de clientes, escasez local o etiquetas confirmadas con retraso.
-- Comparar CNN end-to-end con el pipeline basado en vectores como experimento independiente.
-- Especificar un modelo de amenaza y diseñar una evaluación de privacidad antes de proponer mecanismos.
-
-## Extensiones opcionales; no son requisitos de la plataforma
-
-- SVM RBF centralizada, optimización del MLP o nuevos extractores.
-- Entrenamiento asíncrono, despliegue en procesos/nodos separados y transporte real.
-- Secure aggregation, privacidad diferencial o protección de parámetros frente a clientes edge.
-- Integración clínica, interfaz para profesionales, validación externa o uso asistencial.
-
-Una extensión no se considera terminada solo por añadir código: debe tener protocolo, comparación adecuada, trazabilidad y límites documentados. No ampliar la plataforma de base con componentes de despliegue clínico o seguridad sin una pregunta y diseño aprobados para el TFG.
+Las cifras se conservan para trazabilidad. No se repiten experimentos completos ni se recalculan características como parte de esta hoja de ruta.
