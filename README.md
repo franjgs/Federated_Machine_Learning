@@ -65,7 +65,7 @@ No se elige checkpoint usando test. El conjunto de validación puede monitorizar
 - **Existente y reutilizado:** paquete modular, baseline ABCD + GLCM, `SGDClassifier(loss="log_loss")`, MLP, CNN end-to-end, simulador de clientes, agregación lineal/MLP y reporting.
 - **En esta evolución:** extractores handcrafted/deep/fusion, cachés con manifiesto, recuperación de `lesion_id`, particiones agrupadas y primer runner de comparación logística.
 - **Optimizador:** se persiste el reloj `t_` de SGD y se propaga al agregar clientes, porque `learning_rate="optimal"` depende de ese estado. La semántica de la aproximación está documentada y probada.
-- **Primera comparación binaria completa registrada:** los resultados y su limitación de caché legacy se describen en `docs/results/binary_logistic_comparison.md`; quedan pendientes de revisión de procedencia antes de declararlos definitivos. Los resultados del subconjunto balanceado son preliminares. El código y las pruebas sintéticas no se consideran resultados experimentales.
+- **Resultados existentes:** se conservan como históricos. La comparación binaria usó 6.423 imágenes seed y 530 pool pese a solicitar `seed_size=500`, por un error de asignación en el split; además, la caché handcrafted carece de manifiesto y causas de exclusión. No son resultados definitivos de la configuración prevista. El subconjunto balanceado también es preliminar e histórico.
 - **Fases posteriores:** SVM RBF y MLP en comparación centralizada; separación real de servidor y clientes; confirmación clínica diferida; pocos ejemplos por paciente; sesgo de adquisición de etiquetas; comunicación asíncrona; secure aggregation y privacidad diferencial calibrada.
 
 ## Estructura
@@ -87,11 +87,27 @@ Desde la raíz del repositorio:
 ```bash
 conda env create -f environment.yml
 conda activate federated-skin-lesion
-python -m pytest -q
-python experiments/run_logistic_extractor_comparison.py
+conda run -n federated-skin-lesion python -m pytest -q
 ```
 
-El último comando requiere HAM10000 local en `data/raw/ham10000/`, con `HAM10000_metadata.csv` e imágenes en `dataset/`. Por defecto ejecuta la comparación binaria principal. Se puede ajustar el agrupamiento con `--binary-label-map ruta.json` (objeto `mapping` con las siete etiquetas) o seleccionar la extensión multiclase con `--task multiclass`. La transformación solo se aplica a copias de las etiquetas para ajuste/evaluación; no modifica metadata ni cachés de características. Las imágenes, pesos grandes y artefactos generados no se deben añadir al repositorio. La primera ejecución deep puede descargar pesos públicos de Torchvision.
+El runner `experiments/run_logistic_extractor_comparison.py` ejecuta la comparación completa y puede crear características si no encuentra cachés compatibles. No lo uses como comprobación de instalación ni repitas la corrida histórica sin acordar primero un protocolo/versionado. Si Paula inicia una nueva experimentación, el runner requiere HAM10000 local en `data/raw/ham10000/`, con `HAM10000_metadata.csv` e imágenes en `dataset/`. Por defecto compara la tarea binaria; `--binary-label-map` cambia el mapeo y `--task multiclass` selecciona la extensión de siete clases. Las imágenes, pesos grandes y artefactos generados no se deben añadir al repositorio. La primera ejecución deep puede descargar pesos públicos de Torchvision.
+
+## Primeros pasos para Paula
+
+1. Clona el repositorio y cambia a `feature/modular-feature-extraction`. Confirma la rama antes de editar o generar artefactos.
+2. Prepara y usa el entorno especificado; ejecuta las pruebas desde ese entorno:
+
+   ```bash
+   conda env create -f environment.yml
+   conda run -n federated-skin-lesion python -m pytest -q
+   ```
+
+   Si el entorno ya existe, no vuelvas a crearlo: ejecuta únicamente `conda run -n federated-skin-lesion python -m pytest -q` para esta verificación.
+
+3. Coloca HAM10000 de forma local bajo `data/raw/ham10000/`: `HAM10000_metadata.csv` y las imágenes dentro de `dataset/`. Estos datos no se versionan. Las características reutilizables y los reportes generados viven bajo `data/processed/` y `data/artifacts/`, también ignorados por Git. Comprueba primero si recibiste cachés compatibles; generar deep/fusion desde imágenes puede ser costoso.
+4. Lee [métodos](docs/methodology/classification_methods.md), [extractores](docs/methodology/feature_extractors.md), [clasificadores](docs/methodology/classifier_selection.md), [protocolo](docs/methodology/experimental_protocol.md) y [privacidad](docs/methodology/federated_architecture.md) antes de interpretar una partición o métrica.
+5. Trata los reportes actuales como históricos: fueron afectados por la inversión de seed/pool y por la procedencia no trazable de la caché handcrafted. El runner de comparación completa es un experimento, no una prueba de instalación; no lo ejecutes para comprobar que el entorno funciona.
+6. Usa [la hoja de ruta](docs/roadmap.md) para separar los objetivos de la plataforma de las extensiones posibles del TFG y acuerda una pregunta experimental acotada con la dirección académica.
 
 ## Documentación
 

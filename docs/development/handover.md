@@ -36,7 +36,7 @@ La implementación actual es una simulación offline en un proceso Python. No es
 
 ## Resultados binarios y limitaciones
 
-La primera comparación completa usó 9.928 IDs comunes de la metadata disponible. Las particiones agrupadas fueron seed 6.423, pool 530, validación 989 y test 1.986; se verificó cero solapamiento de lesiones entre particiones. La cohorte común conserva el desbalance de HAM10000: `nv` 6.651, `bkl` 1.088, `mel` 1.109, `bcc` 507, `akiec` 323, `df` 112 y `vasc` 138. El test tuvo 1.596 casos de clase 0 y 390 de clase 1.
+**Registro histórico afectado por el bug de particionado corregido en esta revisión:** la corrida solicitó `seed_size=500`, pero asignó 6.423 imágenes a seed y 530 a pool. No representa la configuración prevista. Las particiones agrupadas sí tuvieron cero solapamiento de lesiones. La cohorte común conservó el desbalance de HAM10000: `nv` 6.651, `bkl` 1.088, `mel` 1.109, `bcc` 507, `akiec` 323, `df` 112 y `vasc` 138. El test tuvo 1.596 casos de clase 0 y 390 de clase 1. Estas cifras y métricas se conservan solo para trazabilidad, además de estar limitadas por la caché handcrafted sin procedencia detallada.
 
 La clase 0 agrupa `nv`, `bkl`, `vasc`, `df`; la clase 1 reúne `mel`, `bcc`, `akiec`. `akiec` combina queratosis actínica y carcinoma intraepitelial; la agrupación es una definición operacional experimental, no una categoría clínica homogénea ni una afirmación diagnóstica. Las métricas completas de los cuatro escenarios y matrices están en [binary_logistic_comparison.md](../results/binary_logistic_comparison.md); los números resumidos son:
 
@@ -66,7 +66,7 @@ La clase 0 agrupa `nv`, `bkl`, `vasc`, `df`; la clase 1 reúne `mel`, `bcc`, `ak
 
 ## Pruebas
 
-Estado comunicado desde Macario: **12 tests superados**. No se volvieron a ejecutar durante este handover. Los tests cubren extractor/fusion, dimensiones, cache/fallos, mapeo de etiquetas, particiones agrupadas y persistencia/agregación del reloj SGD.
+Estado comunicado desde Macario antes de esta revisión: 12 tests superados. En la revisión actual se ejecutó `conda run -n federated-skin-lesion python -m pytest -q`: **15 tests superados**, incluidos los casos de regresión para seed menor/mayor al 50 %, tamaño aproximado, cobertura, clases, disjunción y reproducibilidad. `git diff --check` también pasó.
 
 ## Entorno Conda
 
@@ -103,23 +103,22 @@ Las cachés y reportes de `data/` están ignorados deliberadamente, por lo que u
 
 ## Comandos de reproducción
 
-Desde la raíz del repo y con el entorno activado:
+Desde la raíz del repo, la verificación de pruebas usa el entorno especificado:
 
 ```bash
-python -m pytest -q
-python experiments/run_logistic_extractor_comparison.py
+conda run -n federated-skin-lesion python -m pytest -q
 ```
 
-El runner usa el mapeo binario por defecto. Para la extensión de siete clases:
+El runner de comparación completa puede extraer características si las cachés no están; no es una verificación de instalación. Solo iniciar una nueva corrida cuando el protocolo esté acordado. Usa el mapeo binario por defecto. Para la extensión de siete clases:
 
 ```bash
-python experiments/run_logistic_extractor_comparison.py --task multiclass
+conda run -n federated-skin-lesion python experiments/run_logistic_extractor_comparison.py --task multiclass
 ```
 
 Para un mapeo binario configurable:
 
 ```bash
-python experiments/run_logistic_extractor_comparison.py --task binary --binary-label-map configs/ham10000_binary_label_map.json
+conda run -n federated-skin-lesion python experiments/run_logistic_extractor_comparison.py --task binary --binary-label-map configs/ham10000_binary_label_map.json
 ```
 
 Requiere metadata e imágenes locales en `data/raw/ham10000/`; si las cachés deep/fusion no están transferidas, tardará en extraer features. La conversión a binario no altera metadata ni requiere extracción adicional cuando están disponibles las cachés. El runner escribe el reporte en `data/artifacts/` y la asignación de particiones en `data/processed/`.

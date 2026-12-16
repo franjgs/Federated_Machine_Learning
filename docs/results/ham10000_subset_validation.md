@@ -2,7 +2,7 @@
 
 ## Scope and runtime
 
-**Status: preliminary pipeline smoke test, not definitive experimental results.** It used a deterministic, artificially balanced subset of 350 images (50 per `dx`, random seed 42). This does not reproduce HAM10000's original class distribution and cannot estimate performance on the full dataset. Each extractor used a temporary, isolated Parquet cache, removed when the command finished. The machine had the full metadata and image set locally.
+**Status: preliminary historical smoke test, not definitive experimental results.** It used a deterministic, artificially balanced subset of 350 images (50 per `dx`, random seed 42). It predates the seed/pool index correction; its reported seed/pool counts and metrics must be read as historical output of the faulty selection logic. This does not reproduce HAM10000's original class distribution and cannot estimate performance on the full dataset. Each extractor used a temporary, isolated Parquet cache, removed when the command finished. The machine had the full metadata and image set locally.
 
 Command:
 

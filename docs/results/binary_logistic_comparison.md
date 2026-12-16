@@ -1,8 +1,10 @@
 # Comparación logística binaria de extractores
 
+> **Registro histórico, afectado por un error de partición.** Se solicitó `seed_size=500`, pero la versión previa asignó al seed los índices de entrenamiento devueltos por `StratifiedGroupKFold.split()`: se entrenó con 6.423 imágenes seed y quedaron 530 en pool. Las métricas siguientes describen ese experimento con el seed invertido respecto al protocolo solicitado. Además, la caché handcrafted no tiene manifiesto ni causas por las 87 exclusiones. Se conservan para trazabilidad, no son resultados válidos de la configuración seed/pool prevista y no deben compararse como definitivos. No se recalcularon ni se repitieron en esta corrección.
+
 ## Estado y alcance
 
-Primera corrida binaria corregida sobre el conjunto completo de metadata disponible. Es un resultado experimental del protocolo actual, todavía sujeto a revisión de trazabilidad antes de declararlo definitivo: la caché handcrafted histórica no tenía manifiesto y no conserva las causas individuales de sus 87 exclusiones. La corrida la reutilizó y no volvió a extraer esas características. La validación balanceada de 350 imágenes sigue siendo un smoke test preliminar multiclase y no se combina con estos resultados.
+Corrida binaria anterior conservada como histórico sobre el conjunto completo de metadata disponible. Además de la partición invertida descrita arriba, la caché handcrafted no tenía manifiesto ni causas individuales para las 87 exclusiones. La corrida reutilizó esa caché; no se volvieron a extraer esas características. La validación balanceada de 350 imágenes es un smoke test preliminar multiclase independiente.
 
 Se compararon regresión logística con cuatro escenarios en handcrafted, ResNet18 y fusion. Extractores y particiones usaron los mismos **9.928 `image_id` comunes**, separados por `lesion_id`: seed 6.423, pool 530, validación 989 y test 1.986. No hubo lesiones compartidas entre ningún par de particiones. La clase positiva fue `1` (`mel`, `bcc`, `akiec`); el test contiene 1.596 negativos y 390 positivos.
 

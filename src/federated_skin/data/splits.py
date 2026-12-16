@@ -172,25 +172,41 @@ def make_grouped_seed_pool_split(
     group_col: str = "lesion_id",
     label_col: str = "dx",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Split training data into initial hospital seed and edge-client pool."""
+    """Split train into a lesion-disjoint seed and pool.
+
+    ``seed_size`` is a target image count; whole lesion groups are kept
+    together, so the achieved count is approximate. Both targets below and
+    above half of the training rows are supported.
+    """
     if group_col not in train_df or train_df[group_col].isna().any():
         raise ValueError(f"Se requiere {group_col} válido para separar seed y pool.")
     if seed_size <= 0 or seed_size >= len(train_df):
         raise ValueError("seed_size debe estar entre 1 y el número de muestras de train - 1.")
     fraction = seed_size / len(train_df)
-    n_splits = min(max(2, round(1 / fraction)), train_df[group_col].nunique())
-    if n_splits < 2:
+    # StratifiedGroupKFold.split() returns (train_indices, held_out_indices).
+    # Evaluate several fold counts up to a resolution based on the smaller
+    # partition, then combine whole held-out folds into seed candidates.
+    smaller_fraction = min(fraction, 1.0 - fraction)
+    max_splits = min(max(10, round(1 / smaller_fraction)), train_df[group_col].nunique())
+    if max_splits < 2:
         raise ValueError("No hay suficientes lesiones para separar seed y pool.")
     labels = train_df[label_col].astype(str).to_numpy()
     groups = train_df[group_col].astype(str).to_numpy()
-    splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
     best: tuple[float, np.ndarray, np.ndarray] | None = None
     overall = pd.Series(labels).value_counts(normalize=True)
-    for seed_idx, pool_idx in splitter.split(train_df, labels, groups):
-        seed_distribution = pd.Series(labels[seed_idx]).value_counts(normalize=True).reindex(overall.index, fill_value=0)
-        score = abs(len(seed_idx) - seed_size) / len(train_df) + float((overall - seed_distribution).abs().mean())
-        if best is None or score < best[0]:
-            best = (score, seed_idx, pool_idx)
+    for n_splits in range(2, max_splits + 1):
+        splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+        folds = [held_out_idx for _, held_out_idx in splitter.split(train_df, labels, groups)]
+        folds_for_seed = min(max(1, round(fraction * n_splits)), n_splits - 1)
+        for start in range(n_splits):
+            selected_folds = [(start + offset) % n_splits for offset in range(folds_for_seed)]
+            seed_idx = np.concatenate([folds[index] for index in selected_folds])
+            pool_idx = np.setdiff1d(np.arange(len(train_df)), seed_idx, assume_unique=True)
+            for seed_candidate, pool_candidate in ((seed_idx, pool_idx), (pool_idx, seed_idx)):
+                seed_distribution = pd.Series(labels[seed_candidate]).value_counts(normalize=True).reindex(overall.index, fill_value=0)
+                score = abs(len(seed_candidate) - seed_size) / len(train_df) + float((overall - seed_distribution).abs().mean())
+                if best is None or score < best[0]:
+                    best = (score, seed_candidate, pool_candidate)
     assert best is not None
     seed, pool = train_df.iloc[best[1]].copy(), train_df.iloc[best[2]].copy()
     if set(seed[label_col].astype(str)) != set(train_df[label_col].astype(str)):

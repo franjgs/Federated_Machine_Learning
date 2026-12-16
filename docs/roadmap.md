@@ -1,30 +1,41 @@
-# Hoja de ruta
+# Hoja de ruta del TFG
 
-## Estado actual de la plataforma
+## Objetivo fundamental
 
-- La rama `feature/modular-feature-extraction` contiene extractores handcrafted, deep y fusion, contratos comunes y cachés separadas.
-- La comparación logística binaria ya está ejecutada sobre IDs comunes y particiones agrupadas por `lesion_id`; no repetirla ni recalcular características como parte de esta revisión documental.
-- Los resultados siguen siendo provisionales por la caché handcrafted legacy sin manifiesto y sin motivos individuales para sus exclusiones. La corrida también se hizo con cambios locales sin commit.
-- La documentación explica la simulación local, los cuatro escenarios, el estado del optimizador y los límites de privacidad. No es un despliegue edge/hospital ni una validación clínica.
+Entregar a Paula una plataforma local, funcional, reproducible y bien documentada para investigar clasificación de lesiones y una simulación federada. El TFG comprende comprender, evaluar y extender de forma acotada esta base con supervisión académica. La plataforma no es un sistema clínico desplegado ni una red federada segura.
 
-## Revisión documental completada en esta fase
+## Objetivos fundamentales de la plataforma
 
-- Bibliografía anotada vinculada por claves BibTeX; el estado del preprint de Khreis queda fechado y debe volver a comprobarse cuando se redacte la memoria final.
-- Protocolo y resultados aclaran el significado operacional del mapeo binario, la heterogeneidad de `akiec`, los límites de HAM10000 y la falta de incertidumbre estadística en la corrida registrada.
-- El informe conserva su estado provisional por la caché handcrafted legacy y la ausencia de commit limpio al ejecutar. No se repitieron experimentos ni extracciones.
-- La arquitectura y la privacidad se describen como simulación local, sin transporte ni garantías formales de privacidad.
+1. Preparar el entorno Conda, cargar HAM10000 local y reproducir verificaciones ligeras desde el [README](../README.md).
+2. Entender el contrato de los extractores handcrafted, deep y fusion, el contenido/versión de cachés y el registro de fallos.
+3. Garantizar particiones reproducibles agrupadas por `lesion_id`; el tamaño seed es aproximado por el tamaño de grupos enteros.
+4. Comprender SGD logístico incremental, MLP disponible, escenarios de entrenamiento, agregación, normalización, métricas y selección solo con validación.
+5. Poder repetir una corrida con configuración/commit versionados, conocer qué artefactos generará y reportar límites y resultados negativos.
+6. Describir explícitamente el alcance simulado y los requisitos de privacidad sin presentar mecanismos no implementados como garantías.
 
-## Próximos pasos de plataforma para Paula
+## Estado y deuda conocida
 
-1. Usar [README](../README.md) y [environment.yml](../environment.yml) para preparar el entorno y localizar el dataset; ejecutar primero verificaciones ligeras. La comparación completa es una ejecución experimental costosa, no un paso de instalación.
-2. Elegir con dirección del TFG una extensión acotada de la sección siguiente. Mantener el protocolo, las particiones y el registro de artefactos documentados.
-3. Si se quiere convertir la comparación actual en resultado definitivo, acordar primero si se puede investigar la procedencia de la caché legacy y planificar una réplica versionada. Esta revisión no la recalcula.
+- Esta rama corrige la selección seed/pool que invertía los índices de `StratifiedGroupKFold.split()` y añade pruebas de regresión para seed menor/mayor al 50 %, tamaño aproximado, cobertura, clases, disjunción y reproducibilidad.
+- Los informes binarios previos se conservan como **históricos**. Usaron 6.423 imágenes en seed y 530 en pool al solicitar `seed_size=500`, debido al error de asignación. Además, la caché handcrafted histórica carecía de manifiesto y registro individual de las 87 exclusiones. No deben interpretarse como resultados de la partición prevista ni como resultado definitivo.
+- El smoke test balanceado de 350 imágenes permanece preliminar e histórico; no representa la distribución HAM10000 y también precede a esta corrección de particiones.
+- No se recalculan características ni se repiten experimentos completos en esta revisión.
 
-## Extensiones opcionales del TFG
+## Trabajo de TFG posible después de la entrega
 
-- Revalidar la procedencia de la caché handcrafted y, si los datos/recursos lo permiten, planificar una réplica trazable asociada a un commit.
-- Comparar las siete clases originales con el mismo protocolo agrupado por lesión.
-- Añadir SVM RBF centralizada o MLP sobre las mismas representaciones.
-- Contrastar CNN end-to-end como pregunta experimental independiente.
-- Diseñar cohortes edge realistas y estudiar etiquetas confirmadas con retraso.
-- Separar procesos hospital/edge y definir comunicación; después estudiar secure aggregation y privacidad diferencial con modelo de amenaza y garantías cuantificadas.
+Paula puede acordar con su dirección una pregunta y alcance acotados, por ejemplo:
+
+- Investigar la procedencia de la caché legacy y decidir si los datos/recursos permiten una extracción y réplica trazables.
+- Estudiar sensibilidad de hiperparámetros del clasificador con validación y particiones agrupadas, sin consultar test para seleccionar.
+- Comparar las siete clases originales o una tarea binaria clínicamente justificada.
+- Analizar heterogeneidad de clientes, escasez local o etiquetas confirmadas con retraso.
+- Comparar CNN end-to-end con el pipeline basado en vectores como experimento independiente.
+- Especificar un modelo de amenaza y diseñar una evaluación de privacidad antes de proponer mecanismos.
+
+## Extensiones opcionales; no son requisitos de la plataforma
+
+- SVM RBF centralizada, optimización del MLP o nuevos extractores.
+- Entrenamiento asíncrono, despliegue en procesos/nodos separados y transporte real.
+- Secure aggregation, privacidad diferencial o protección de parámetros frente a clientes edge.
+- Integración clínica, interfaz para profesionales, validación externa o uso asistencial.
+
+Una extensión no se considera terminada solo por añadir código: debe tener protocolo, comparación adecuada, trazabilidad y límites documentados. No ampliar la plataforma de base con componentes de despliegue clínico o seguridad sin una pregunta y diseño aprobados para el TFG.
