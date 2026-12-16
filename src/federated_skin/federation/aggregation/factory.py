@@ -68,6 +68,15 @@ def _aggregate_linear_model(
 
     global_model.model.coef_ = new_coef
     global_model.model.intercept_ = new_intercept
+    processed = sum(
+        int(state.get("optimizer_steps", state.get("n_samples", 0)))
+        for state in client_states
+    )
+    if processed:
+        # Client clocks branch from the same global t_; averaging those clocks
+        # loses work performed across clients. Advance the server clock by the
+        # total number of sample updates represented in this aggregated round.
+        global_model.model.t_ += processed
 
 
 def _aggregate_mlp_model(

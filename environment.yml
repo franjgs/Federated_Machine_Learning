@@ -1,0 +1,18 @@
+name: federated-skin-lesion
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.9
+  - numpy=1.26.4
+  - pandas=2.2.3
+  - scikit-learn=1.5.2
+  - scikit-image=0.24.0
+  - opencv=4.10.0
+  - pyarrow=18.1.0
+  - pillow=11.0.0
+  - matplotlib=3.9.2
+  - joblib=1.4.2
+  - pytest=8.3.4
+  - pytorch=2.5.1
+  - torchvision=0.20.1

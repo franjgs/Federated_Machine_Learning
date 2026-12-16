@@ -112,9 +112,14 @@ class HospitalServer:
             self.logger.info("HospitalServer recibió %d paquetes federados.", len(federated_packets))
 
         for packet in federated_packets:
+            forbidden = {"features", "label", "dx", "image", "image_path"} & set(packet)
+            if forbidden:
+                raise ValueError(
+                    "El servidor rechaza paquetes con imágenes, features o etiquetas: "
+                    + ", ".join(sorted(forbidden))
+                )
             if self.logger is not None:
                 self.logger.info(
-                    "Paquete federado | label=%s | n_features=%d",
-                    packet["label"],
-                    len(packet["features"]),
+                    "Actualización recibida | claves=%s",
+                    sorted(packet),
                 )

@@ -213,8 +213,7 @@ def _postprocess_segmentation(segmented_mask: np.ndarray) -> np.ndarray:
         Máscara binaria postprocesada.
     """
     processed = ndi.binary_fill_holes(segmented_mask)
-    # processed = morphology.remove_small_objects(processed, min_size=800)
-    processed = morphology.remove_small_objects(processed, max_size=799)
+    processed = morphology.remove_small_objects(processed, min_size=800)
     return processed.astype(bool)
 
 

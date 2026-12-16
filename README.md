@@ -1,409 +1,109 @@
-# Federated Skin Lesion Classification
+# Aprendizaje federado para lesiones cutáneas
 
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
-[![Library: Scikit-Image](https://img.shields.io/badge/Library-Scikit--Image-green.svg)](https://scikit-image.org/)
-[![Library: Scikit-Learn](https://img.shields.io/badge/Library-Scikit--Learn-orange.svg)](https://scikit-learn.org/)
+Este repositorio acompaña el TFG de Paula Calvo sobre Edge Computing y aprendizaje federado aplicado a imágenes dermatoscópicas. La meta es estudiar cómo un hospital puede mejorar progresivamente un clasificador manteniendo las imágenes, sus características y las etiquetas confirmadas en el nodo edge. HAM10000 se utiliza como caso de prueba de concepto; el sistema no es un producto clínico validado.
 
-## TFG sobre Edge Computing y Aprendizaje Federado para diagnóstico asistido de lesiones cutáneas
+## Escenario del proyecto
 
-Este repositorio recoge el desarrollo de un **Trabajo Fin de Grado (TFG)** centrado en el diseño y evaluación de un sistema de **clasificación de lesiones cutáneas** basado en **visión artificial, edge computing y aprendizaje federado**.
+```mermaid
+flowchart LR
+    H[Hospital: modelo inicial] -->|modelo global| E[Nodo edge]
+    E --> I[Imagen privada]
+    I --> X[Extractor fijo]
+    X --> P[Clasificación preliminar]
+    P --> C[Profesional confirma etiqueta]
+    C --> U[Actualización local del clasificador]
+    U -->|parámetros del clasificador| A[Agregación hospitalaria]
+    A --> H
+```
 
-La motivación del proyecto surge de un problema real en aplicaciones biomédicas: los datos son sensibles, difíciles de centralizar y, a menudo, se generan en entornos distribuidos. Frente al enfoque clásico de recopilar todas las imágenes en un único servidor para entrenar un modelo, este trabajo estudia una alternativa en la que parte del procesamiento y del aprendizaje se desplaza hacia el borde de la red, por ejemplo a aplicaciones móviles o nodos clínicos distribuidos.
+La simulación actual representa los nodos en un único proceso Python. La imagen, el vector extraído y la etiqueta local permanecen en el dataset del proceso simulado; la agregación existente recibe parámetros del clasificador. Se deshabilitó el método legacy que empaquetaba features y etiquetas para el hospital, y el placeholder del servidor ahora los rechaza. Esto no equivale a una implementación de transporte seguro: el aprendizaje federado por sí solo no garantiza privacidad.
 
-El objetivo general del TFG es construir una base de software que permita explorar este enfoque de forma progresiva. En la versión actual del repositorio, el sistema se implementa principalmente como una **simulación federada offline en Python** usando el dataset **HAM10000** como referencia experimental.
+## Tres decisiones distintas
 
-En su estado actual, el proyecto ya soporta **dos líneas de trabajo complementarias**:
+El proyecto separa **cómo representar la imagen**, **qué clasificador usar** y **dónde entrenarlo**. El escenario experimental principal es la clasificación binaria con regresión logística; la clasificación de las siete etiquetas HAM10000 se conserva como extensión multiclase posterior.
 
-- un enfoque **feature-based**, en el que las imágenes dermatoscópicas se preprocesan, segmentan y transforman en vectores de características clínicas y visuales;
-- y un enfoque **image-based**, en el que un modelo convolucional opera directamente sobre la imagen, ya sea original, preprocesada, segmentada o enriquecida con máscara.
+Las familias de métodos de clasificación que aparecen en la literatura son:
 
-Esto permite estudiar el problema desde dos perspectivas distintas:
+1. **Handcrafted features:** reglas de procesamiento visual convierten la imagen en medidas diseñadas manualmente y un modelo ML clasifica el vector.
+2. **End-to-end deep learning:** una red neuronal aprende la representación y el clasificador a la vez desde la imagen.
+3. **Deep feature extraction:** una CNN ya entrenada convierte la imagen en un vector fijo; un clasificador separado aprende sobre ese vector.
+4. **Feature fusion:** se concatenan características manuales y neuronales antes de clasificar.
 
-- una más interpretable y ligera, basada en variables diseñadas manualmente;
-- y otra más cercana a modelos de visión profunda, basada en entrada directa de imagen.
+## Arquitectura feature-based
 
-Es importante subrayar que la implementación actual **no constituye todavía un despliegue federado real** sobre dispositivos móviles ni una infraestructura cliente-servidor distribuida de extremo a extremo. En este estado, el repositorio funciona como un **banco de pruebas experimental**, pensado para validar decisiones de diseño, estudiar el comportamiento del sistema y servir de base técnica para fases posteriores.
+```mermaid
+flowchart TD
+    IMG[Imagen en el nodo] --> EX{Extractor fijo}
+    EX --> HC[Handcrafted: 11 ABCD + GLCM]
+    EX --> DE[Deep: CNN preentrenada congelada]
+    HC --> FU[Fusion: concatenación]
+    DE --> FU
+    HC --> V[Vector de características]
+    DE --> V
+    FU --> V
+    V --> CL{Clasificador intercambiable}
+    CL --> SGD[SGD Logistic Regression]
+    CL --> SVM[SVM RBF centralizada, fase posterior]
+    CL --> MLP[MLP, fase posterior]
+    SGD --> FL{Entrenamiento}
+    FL --> CENT[Centralizado]
+    FL --> FED[Federado: se actualiza el clasificador]
+```
 
-Precisamente, uno de los objetivos del TFG es que esta base evolucione hacia una arquitectura más realista, en la que exista:
+El baseline manual existente se conserva en `vision/feature_extraction.py`: tres variables de forma, tres de color, una de diámetro y cuatro propiedades GLCM. El extractor deep usa ResNet18 con pesos congelados y preprocesamiento asociado a los pesos; el sistema consulta el ancho real del embedding. La dimensión de fusión se deriva de las dimensiones de sus dos componentes. El vector y su orden se registran en el manifiesto de caché.
 
-- un **nodo central hospitalario** ejecutándose como servidor agregador;
-- uno o varios **nodos edge o móviles** ejecutándose como clientes independientes;
-- intercambio explícito de estados o actualizaciones del modelo;
-- separación real entre entrenamiento local y agregación central;
-- y, eventualmente, mecanismos de comunicación y sincronización más cercanos a un entorno distribuido real.
+## Aprendizaje federado
 
-Aunque la versión actual sea offline, ya permite:
+El hospital entrena el modelo inicial y distribuye el clasificador. Los clientes simulados reciben la misma transformación de normalización y el mismo extractor fijo, actualizan localmente el clasificador y el servidor combina sus parámetros mediante la agregación ponderada ya presente en el proyecto. El extractor no se entrena ni se agrega. Para HAM10000, las particiones experimentales se agrupan por `lesion_id`.
 
-- estudiar la evolución del modelo global a partir de actualizaciones locales;
-- analizar el efecto de distribuciones **Non-IID** entre clientes;
-- incorporar mecanismos simples de privacidad, como ruido gaussiano en las actualizaciones;
-- comparar distintos tipos de modelo dentro de un mismo marco experimental;
-- y organizar el software de forma modular para facilitar futuras extensiones.
+La comparación logística principal evalúa tres extractores (handcrafted, ResNet18 y fusion) en cuatro casos: modelo inicial con seed hospitalario; federado; centralizado con el seed y las mismas imágenes únicas vistas por los clientes; y centralizado con todos los datos de entrenamiento disponibles. La comparación utiliza la intersección de `image_id` procesados correctamente y las mismas particiones agrupadas por `lesion_id`. Cada extractor conserva su registro de fallos.
 
-Desde el punto de vista académico, el trabajo se sitúa en la intersección de varias áreas:
+No se elige checkpoint usando test. El conjunto de validación puede monitorizar las rondas; el test se reserva para evaluación final. Las etiquetas originales `dx` se conservan en metadata y particiones. Solo para entrenar y medir se aplica el mapeo configurable de [ham10000_binary_label_map.json](configs/ham10000_binary_label_map.json): clase 0 (`nv`, `bkl`, `vasc`, `df`) y clase 1 (`mel`, `bcc`, `akiec`). La clase 1 agrupa lesiones malignas o premalignas. Esta propuesta es una agrupación experimental, no un diagnóstico clínico. `--task multiclass` mantiene disponible el uso directo de las siete etiquetas.
 
-- aprendizaje automático aplicado a imagen médica;
-- aprendizaje federado;
-- computación en el borde;
-- privacidad en sistemas distribuidos;
-- visión artificial;
-- y arquitectura de software científico reproducible.
+## Estado de implementación
 
-El repositorio sirve así tanto como soporte técnico del TFG como entorno de experimentación, y también como base para evolucionar progresivamente hacia una arquitectura federada más realista.
+- **Existente y reutilizado:** paquete modular, baseline ABCD + GLCM, `SGDClassifier(loss="log_loss")`, MLP, CNN end-to-end, simulador de clientes, agregación lineal/MLP y reporting.
+- **En esta evolución:** extractores handcrafted/deep/fusion, cachés con manifiesto, recuperación de `lesion_id`, particiones agrupadas y primer runner de comparación logística.
+- **Optimizador:** se persiste el reloj `t_` de SGD y se propaga al agregar clientes, porque `learning_rate="optimal"` depende de ese estado. La semántica de la aproximación está documentada y probada.
+- **Primera comparación binaria completa registrada:** los resultados y su limitación de caché legacy se describen en `docs/results/binary_logistic_comparison.md`; quedan pendientes de revisión de procedencia antes de declararlos definitivos. Los resultados del subconjunto balanceado son preliminares. El código y las pruebas sintéticas no se consideran resultados experimentales.
+- **Fases posteriores:** SVM RBF y MLP en comparación centralizada; separación real de servidor y clientes; confirmación clínica diferida; pocos ejemplos por paciente; sesgo de adquisición de etiquetas; comunicación asíncrona; secure aggregation y privacidad diferencial calibrada.
 
-## 🏗️ Arquitectura del sistema
-
-La arquitectura del proyecto está diseñada con una doble perspectiva:
-
-- por un lado, **dar soporte a la simulación federada offline actual**;
-- por otro, **preparar una evolución futura hacia un entorno distribuido más realista**, con separación efectiva entre servidor hospitalario y clientes edge.
-
-Por eso, la organización del código distingue entre configuración, datos, visión, modelos, simulación federada, reporting y módulos específicos de servidor y cliente.
-
-### 1. Nodo central
-
-El nodo central representa el papel del hospital o servidor agregador dentro del sistema federado. Sus funciones principales son:
-
-- **entrenamiento inicial del modelo global**, a partir de un conjunto semilla de ejemplos etiquetados;
-- **recepción y agregación de actualizaciones locales** generadas por los clientes;
-- **evaluación continua del rendimiento** sobre un conjunto de test independiente;
-- **persistencia de artefactos**, como modelos, métricas, históricos y figuras.
-
-En la versión actual, estas funciones se implementan sobre todo dentro de la simulación offline, apoyándose en los experimentos federados y en la lógica de agregación correspondiente a cada familia de modelos.
-
-Además, el repositorio incluye módulos como `server/hospital_server.py`, que representan la dirección futura del proyecto: separar de manera explícita la lógica del servidor hospitalario respecto al resto del sistema.
-
-### 2. Clientes simulados y proyección edge
-
-Los clientes representan nodos distribuidos que disponen de datos locales propios y participan en el aprendizaje sin compartir imágenes brutas con el nodo central.
-
-Sus responsabilidades son:
-
-- **recibir una copia del estado actual del modelo global**;
-- **entrenar localmente** con una pequeña cantidad de datos;
-- **simular distribuciones Non-IID**, mediante un sesgo de clase configurable;
-- **devolver una actualización local** al servidor, opcionalmente perturbada con ruido gaussiano para simular privacidad.
-
-En la implementación actual, este comportamiento se modela dentro de la simulación offline mediante `MobileFleetSimulator` y los métodos de actualización local de cada modelo.
-
-Al mismo tiempo, el proyecto incluye el módulo `edge/mobile_app.py`, que no sustituye a la simulación actual, pero sí sirve como punto de partida para una futura transición hacia un cliente edge más realista.
-
-### 3. Procesamiento visual y construcción de entradas
-
-Antes del entrenamiento federado, el repositorio puede trabajar de dos maneras distintas.
-
-#### Enfoque feature-based
-
-Las imágenes se transforman en vectores numéricos mediante una tubería clásica de visión artificial que realiza:
-
-- **preprocesado de imagen**;
-- **segmentación de la lesión**;
-- **extracción de características clínicas y visuales**, inspiradas en criterios ABCD y en descriptores de textura.
-
-Esta responsabilidad se reparte entre los módulos del paquete `vision`, y se orquesta mediante `VisionPipeline`.
-
-#### Enfoque image-based
-
-Las imágenes también pueden utilizarse directamente como entrada de un modelo convolucional. En este caso, el sistema soporta distintos modos de entrada, entre ellos:
-
-- imagen original;
-- imagen preprocesada;
-- imagen segmentada;
-- imagen preprocesada con máscara añadida como canal extra.
-
-Esto permite experimentar con distintas representaciones de la señal visual sin cambiar la lógica general del experimento federado.
-
-### 4. Construcción de datasets experimentales
-
-El repositorio soporta dos tipos de datasets experimentales.
-
-#### Dataset de características
-
-En la rama feature-based, primero se genera un dataset tabular de características y etiquetas, que puede cachearse para reutilizarse en ejecuciones sucesivas. Esto permite:
-
-- reducir drásticamente el tiempo de experimentación;
-- desacoplar el procesamiento de imagen de la simulación federada;
-- facilitar comparativas entre configuraciones;
-- y convertir el repositorio en una plataforma experimental más cómoda.
-
-La clase encargada de este bloque es `FeatureDatasetBuilder`.
-
-#### Dataset de imágenes
-
-En la rama image-based, el sistema construye un índice de imágenes válidas y genera las muestras bajo demanda según el modo de entrada configurado. Esta responsabilidad recae en `ImageDataset`.
-
-### 5. Modelos actualmente soportados
-
-En este momento, el repositorio soporta las siguientes familias de modelos:
-
-#### Sobre vectores de características
-- modelo lineal (`linear`);
-- perceptrón multicapa (`mlp`).
-
-#### Sobre imagen
-- red convolucional básica (`cnn`).
-
-Esta separación permite comparar enfoques más ligeros e interpretables frente a enfoques basados en visión profunda, dentro de una misma arquitectura experimental.
-
-## 📁 Estructura del repositorio
-
-La organización actual del repositorio está pensada para separar claramente las distintas responsabilidades del sistema y permitir que el proyecto crezca sin concentrar toda la lógica en un único script.
+## Estructura
 
 ```text
-federated-skin-lesion/
-├── README.md
-├── LICENSE
-├── notebooks/
-│   ├── federated_skin_lesion_classifier.ipynb
-│   ├── skin_lesions_classifier.ipynb
-│   └── Test_segmentation.ipynb
-├── experiments/
-│   ├── run_federated_features.py
-│   ├── run_federated_images.py
-│   └── run_federated_simulation.py
-├── src/
-│   └── federated_skin/
-│       ├── __init__.py
-│       ├── config/
-│       │   ├── __init__.py
-│       │   ├── paths.py
-│       │   └── settings.py
-│       ├── data/
-│       │   ├── __init__.py
-│       │   ├── feature_dataset_builder.py
-│       │   ├── image_dataset.py
-│       │   ├── metadata.py
-│       │   └── splits.py
-│       ├── vision/
-│       │   ├── __init__.py
-│       │   ├── preprocessing.py
-│       │   ├── segmentation.py
-│       │   ├── feature_extraction.py
-│       │   └── pipeline.py
-│       ├── models/
-│       │   ├── __init__.py
-│       │   ├── base.py
-│       │   ├── feature_models/
-│       │   │   ├── __init__.py
-│       │   │   ├── factory.py
-│       │   │   ├── linear_model.py
-│       │   │   └── mlp_model.py
-│       │   └── image_models/
-│       │       ├── cnn_model.py
-│       │       └── factory.py
-│       ├── federation/
-│       │   ├── __init__.py
-│       │   ├── clients.py
-│       │   ├── experiment.py
-│       │   ├── image_experiment.py
-│       │   └── aggregation/
-│       │       ├── __init__.py
-│       │       ├── factory.py
-│       │       ├── linear.py
-│       │       ├── mlp.py
-│       │       └── nn.py
-│       ├── reporting/
-│       │   ├── __init__.py
-│       │   └── reports.py
-│       ├── utils/
-│       │   └── logging_utils.py
-│       ├── server/
-│       │   └── hospital_server.py
-│       └── edge/
-│           └── mobile_app.py
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── artifacts/
-└── tests/
+src/federated_skin/  Código modular de datos, visión, modelos y federación
+experiments/         Puntos de entrada reproducibles
+tests/               Pruebas sintéticas y de compatibilidad
+docs/methodology/    Decisiones y protocolo experimental
+docs/references/     Bibliografía anotada y BibTeX
+docs/results/        Plantillas para resultados verificados
+environment.yml     Entorno Conda fijado
 ```
----
 
-## 🔄 Flujo de ejecución del experimento
+## Instalación y ejecución
 
-La ejecución principal del proyecto, en su estado actual, se realiza mediante scripts separados según el tipo de entrada y modelo que se quiera estudiar.
-
-Actualmente existen dos puntos de entrada principales:
-
-- `experiments/run_federated_features.py`
-- `experiments/run_federated_images.py`
-
-Esto refleja la separación entre las dos ramas experimentales del repositorio: la basada en características y la basada en imagen.
-
-### A. Flujo del experimento feature-based
-
-De forma resumida, el flujo es el siguiente:
-
-1. **Inicialización de rutas y configuración**  
-   Se cargan los parámetros del experimento y las rutas definidas en `config/paths.py` y `config/settings.py`, incluyendo:
-   - metadatos del dataset;
-   - directorio de imágenes;
-   - rutas de caché;
-   - y directorios de salida para artefactos.
-
-2. **Construcción o carga del dataset de características**  
-   `FeatureDatasetBuilder` comprueba si existe un fichero cacheado de características.
-   - Si existe, lo carga directamente.
-   - Si no existe, procesa las imágenes con `VisionPipeline` y genera un dataset tabular con etiquetas y variables de entrada.
-
-3. **Partición del conjunto de datos**  
-   Mediante `make_train_test_split`, el dataset se divide en tres subconjuntos:
-   - `df_seed`: conjunto inicial para entrenar el modelo global;
-   - `df_pool`: conjunto desde el que se simulan los clientes federados;
-   - `df_test`: conjunto independiente para evaluación.
-
-4. **Entrenamiento inicial del modelo global**  
-   El modelo seleccionado para features (`linear` o `mlp`) se ajusta primero con `df_seed`, estableciendo una línea base antes de iniciar las rondas federadas.
-
-5. **Simulación de rondas federadas**  
-   En cada ronda:
-   - `MobileFleetSimulator` selecciona clientes simulados y asigna muestras locales;
-   - cada cliente realiza una actualización local;
-   - las actualizaciones se combinan mediante la lógica de agregación correspondiente al modelo;
-   - el modelo global actualizado se evalúa sobre `df_test`.
-
-6. **Selección de checkpoints y persistencia de resultados**  
-   Al finalizar la ejecución, el sistema guarda:
-   - el modelo final;
-   - el mejor modelo según `balanced_accuracy`;
-   - el mejor modelo según `macro_f1`;
-   - el histórico de métricas;
-   - y los artefactos de evaluación generados por `reporting/reports.py`.
-
-### B. Flujo del experimento image-based
-
-En la rama basada en imagen, el flujo es análogo, pero cambiando la naturaleza de la entrada y del modelo:
-
-1. **Construcción del índice de imágenes**  
-   `ImageDataset` carga la metadata, verifica las rutas válidas y prepara el acceso a las muestras de imagen.
-
-2. **Selección del modo de entrada visual**  
-   Según la configuración, cada muestra puede construirse como:
-   - imagen original;
-   - imagen preprocesada;
-   - imagen segmentada;
-   - o imagen preprocesada con máscara.
-
-3. **Partición en seed, pool y test**  
-   La metadata de imágenes se divide en:
-   - `df_seed`;
-   - `df_pool`;
-   - `df_test`.
-
-   Además, el sistema garantiza que el conjunto seed contenga representación de todas las clases presentes en el dataset experimental.
-
-4. **Entrenamiento inicial del modelo convolucional**  
-   El modelo `cnn` se entrena primero con el conjunto seed y se evalúa sobre test para establecer una línea base.
-
-5. **Rondas federadas sobre imagen**  
-   En cada ronda:
-   - se simulan clientes con subconjuntos locales de imágenes;
-   - cada cliente actualiza localmente la CNN;
-   - el servidor agrega los `state_dict` locales mediante media ponderada;
-   - el nuevo modelo global se evalúa sobre test.
-
-6. **Guardado de modelos e histórico**  
-   Igual que en la rama feature-based, se guardan modelos, histórico y figuras del experimento.
-
-### Estado actual de la ejecución
-
-En este momento, ambos flujos son **operativos** dentro del marco de simulación federada offline:
-
-- la rama **feature-based** se encuentra más madura y ofrece resultados experimentales más sólidos;
-- la rama **image-based** ya funciona de extremo a extremo, aunque sigue en fase de ajuste y exploración.
-
----
-
-## 📈 Evaluación y métricas
-
-La evaluación del sistema se realiza sobre un conjunto de test separado tanto del entrenamiento inicial como de la simulación de clientes. En la versión actual del repositorio se emplean las siguientes métricas principales:
-
-- **Accuracy**  
-  Mide la proporción total de predicciones correctas.
-
-- **Balanced Accuracy**  
-  Resulta especialmente importante en HAM10000, ya que compensa el efecto del desbalanceo entre clases y ofrece una visión más justa del rendimiento por categoría.
-
-- **Macro F1-score**  
-  Resume el equilibrio entre precisión y exhaustividad asignando el mismo peso a cada clase, lo que la hace especialmente útil cuando existen clases minoritarias.
-
-Además, el proyecto genera artefactos de evaluación complementarios:
-
-- **classification report**, con precisión, recall y F1-score por clase;
-- **matriz de confusión**, para analizar visualmente los errores de clasificación;
-- **histórico de métricas por ronda**, para estudiar la evolución del modelo global a lo largo del entrenamiento federado.
-
-En la rama basada en imagen, el reporting detallado por clases todavía está menos desarrollado que en la rama de características, aunque la infraestructura principal de evaluación ya está operativa.
-
----
-
-## ⚖️ Justificación de ingeniería
-
-La organización actual del proyecto responde a varias decisiones de diseño relevantes para el TFG:
-
-1. **Separación entre rama feature-based y rama image-based**  
-   El sistema soporta dos estrategias complementarias para abordar el problema: una basada en variables extraídas manualmente y otra basada en entrada directa de imagen.
-
-2. **Desacoplamiento entre procesamiento visual y experimentación**  
-   En la rama de features, el procesamiento de imagen se desacopla del entrenamiento federado mediante un dataset cacheado, reduciendo tiempos de ejecución y facilitando la experimentación.
-
-3. **Diseño modular del software**  
-   El código se divide en módulos de configuración, datos, visión, modelos, federación, reporting, servidor, edge y utilidades. Esto hace más sencillo mantener el proyecto y extenderlo en futuras fases del TFG.
-
-4. **Simulación explícita de escenarios Non-IID**  
-   El uso de `MobileFleetSimulator` permite estudiar cómo cambia el rendimiento cuando los clientes no comparten la misma distribución de clases.
-
-5. **Privacidad como hipótesis de trabajo del sistema**  
-   Aunque la implementación actual es una simulación offline, ya incorpora la posibilidad de perturbar actualizaciones locales con ruido gaussiano. Esto sirve como base experimental para discutir privacidad en entornos distribuidos.
-
-6. **Preparación para evolución futura**  
-   La existencia de módulos como `server/hospital_server.py` y `edge/mobile_app.py` permite distinguir desde ahora entre la simulación experimental actual y una futura arquitectura más cercana a un despliegue distribuido realista.
-
-7. **Comparabilidad experimental**  
-   Mantener una interfaz similar entre modelos y experimentos facilita comparar configuraciones distintas dentro de una misma base de software.
-
----
-
-## 🚀 Ejecución
-
-### Experimento basado en características
+Desde la raíz del repositorio:
 
 ```bash
-python experiments/run_federated_features.py
+conda env create -f environment.yml
+conda activate federated-skin-lesion
+python -m pytest -q
+python experiments/run_logistic_extractor_comparison.py
 ```
 
-### Experimento basado en imagenes
+El último comando requiere HAM10000 local en `data/raw/ham10000/`, con `HAM10000_metadata.csv` e imágenes en `dataset/`. Por defecto ejecuta la comparación binaria principal. Se puede ajustar el agrupamiento con `--binary-label-map ruta.json` (objeto `mapping` con las siete etiquetas) o seleccionar la extensión multiclase con `--task multiclass`. La transformación solo se aplica a copias de las etiquetas para ajuste/evaluación; no modifica metadata ni cachés de características. Las imágenes, pesos grandes y artefactos generados no se deben añadir al repositorio. La primera ejecución deep puede descargar pesos públicos de Torchvision.
 
-```bash
-python experiments/run_federated_images.py
-```
+## Documentación
 
-Ambos scripts están pensados para poder lanzarse tanto desde terminal como desde entornos como Spyder, manteniendo un flujo de trabajo reproducible.
+- [Métodos de clasificación](docs/methodology/classification_methods.md)
+- [Extractores de características](docs/methodology/feature_extractors.md)
+- [Validación de subconjunto HAM10000](docs/results/ham10000_subset_validation.md)
+- [Selección de clasificadores](docs/methodology/classifier_selection.md)
+- [Protocolo experimental](docs/methodology/experimental_protocol.md)
+- [Mapeo experimental binario](configs/ham10000_binary_label_map.json)
+- [Arquitectura federada y privacidad](docs/methodology/federated_architecture.md)
+- [Hoja de ruta](docs/roadmap.md)
+- [Referencias anotadas](docs/references/README.md) y [BibTeX](docs/references/references.bib)
+- Resultados: [primera comparación binaria](docs/results/binary_logistic_comparison.md), [centralizados](docs/results/centralized_baseline.md), [federados](docs/results/federated_baseline.md) y [validación preliminar de subconjunto](docs/results/ham10000_subset_validation.md)
 
----
-
-## 📊 Baselines y estado actual del proyecto
-
-La siguiente tabla resume el papel de los principales enfoques implementados o utilizados como referencia dentro del proyecto.
-
-| Enfoque | Tipo de entrada | Escenario | Estado en el proyecto | Papel experimental | Observaciones |
-|---|---|---|---|---|---|
-| **SVM centralizada (RBF)** | Features extraídas | Centralizado | Baseline externo de referencia | Referencia de techo clásico sobre features | Ofrece una referencia útil para estimar el potencial del pipeline de visión clásica, pero no encaja de forma natural en el esquema federado incremental implementado. |
-| **Modelo lineal federado** | Features extraídas | Federado offline | Operativo y estable | Baseline federado principal | Es el modelo más maduro dentro del repositorio actual. Permite estudiar evolución por rondas, efecto Non-IID y agregación de actualizaciones locales. |
-| **MLP federado** | Features extraídas | Federado offline | Operativo | Extensión del baseline feature-based | Introduce mayor capacidad expresiva que el modelo lineal, manteniendo compatibilidad con el marco federado actual. Sigue en fase de ajuste experimental. |
-| **CNN federada básica** | Imagen directa | Federado offline | Operativa | Primera baseline image-based | Ya funciona de extremo a extremo dentro del pipeline federado, pero su rendimiento actual todavía está por debajo de la rama feature-based y requiere ajuste adicional. |
-| **AlexNet / CNN más profunda** | Imagen directa | Centralizado o federado futuro | Referencia de cuaderno / línea futura | Extensión prevista | Existe como referencia experimental previa en cuadernos, pero todavía no está integrada como backend completo dentro de la arquitectura modular actual. |
-
-### Lectura de esta comparación
-
-- La rama **feature-based** es actualmente la más sólida del proyecto.
-- La **SVM centralizada** sirve como referencia útil para comprobar que las características extraídas contienen señal discriminativa relevante.
-- El **modelo lineal federado** actúa como baseline principal del sistema en su estado actual.
-- La rama **image-based** ya es funcional, pero debe entenderse todavía como una línea en evolución y ajuste.
-- En consecuencia, el repositorio combina una base experimental ya operativa con una hoja de ruta clara hacia modelos de imagen más potentes y una arquitectura federada más realista.
-
----
-
-**Autor:** Paula Calvo  
-**Tutor:** Fran J. Glez  
-**Universidad:** [uc3m.es](https://www.uc3m.es)
+El proyecto reconoce trabajos previos de clasificación y aprendizaje federado en lesiones cutáneas; la contribución del TFG se evalúa como diseño e implementación incremental de una arquitectura experimental, no como prioridad científica por aplicar FL a este dominio.

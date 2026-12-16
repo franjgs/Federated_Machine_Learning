@@ -1,0 +1,15 @@
+{
+  "task": "binary",
+  "negative_label": "0",
+  "positive_label": "1",
+  "mapping": {
+    "nv": "0",
+    "bkl": "0",
+    "vasc": "0",
+    "df": "0",
+    "mel": "1",
+    "bcc": "1",
+    "akiec": "1"
+  },
+  "clinical_note": "La clase 1 agrupa diagnósticos malignos o premalignos según la propuesta experimental del proyecto."
+}

@@ -82,14 +82,7 @@ class MobileApp:
         dict[str, Any] | None
             Paquete con features perturbadas y etiqueta confirmada.
         """
-        if self.last_vector is None:
-            if self.logger is not None:
-                self.logger.warning("No se ha ejecutado infer() antes de pedir el paquete federado.")
-            return None
-
-        noise = np.random.normal(0.0, noise_std, size=self.last_vector.shape)
-
-        return {
-            "features": (self.last_vector + noise).astype(np.float64),
-            "label": confirmed_label,
-        }
+        raise RuntimeError(
+            "Protocolo legacy deshabilitado: enviaba features y etiqueta confirmada al hospital. "
+            "Usa una actualización local del clasificador que contenga solo parámetros del modelo."
+        )
