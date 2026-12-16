@@ -38,7 +38,7 @@ La implementación actual es una simulación offline en un proceso Python. No es
 
 La primera comparación completa usó 9.928 IDs comunes de la metadata disponible. Las particiones agrupadas fueron seed 6.423, pool 530, validación 989 y test 1.986; se verificó cero solapamiento de lesiones entre particiones. La cohorte común conserva el desbalance de HAM10000: `nv` 6.651, `bkl` 1.088, `mel` 1.109, `bcc` 507, `akiec` 323, `df` 112 y `vasc` 138. El test tuvo 1.596 casos de clase 0 y 390 de clase 1.
 
-La clase 0 agrupa `nv`, `bkl`, `vasc`, `df`; la clase 1 agrupa `mel`, `bcc`, `akiec` (lesiones malignas o premalignas). Es una propuesta experimental configurable, no una afirmación diagnóstica. Las métricas completas de los cuatro escenarios y matrices están en [binary_logistic_comparison.md](../results/binary_logistic_comparison.md); los números resumidos son:
+La clase 0 agrupa `nv`, `bkl`, `vasc`, `df`; la clase 1 reúne `mel`, `bcc`, `akiec`. `akiec` combina queratosis actínica y carcinoma intraepitelial; la agrupación es una definición operacional experimental, no una categoría clínica homogénea ni una afirmación diagnóstica. Las métricas completas de los cuatro escenarios y matrices están en [binary_logistic_comparison.md](../results/binary_logistic_comparison.md); los números resumidos son:
 
 | Extractor | Escenario | Balanced accuracy | Sensibilidad | Especificidad | Precision | F1 clase 1 | ROC-AUC |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -124,11 +124,6 @@ python experiments/run_logistic_extractor_comparison.py --task binary --binary-l
 
 Requiere metadata e imágenes locales en `data/raw/ham10000/`; si las cachés deep/fusion no están transferidas, tardará en extraer features. La conversión a binario no altera metadata ni requiere extracción adicional cuando están disponibles las cachés. El runner escribe el reporte en `data/artifacts/` y la asignación de particiones en `data/processed/`.
 
-## Revisión documental y bibliográfica pendiente
+## Revisión documental y bibliográfica
 
-- Revisar la sección de bibliografía anotada y verificar que DOI/enlaces, citas y referencias respaldan las afirmaciones precisas del TFG.
-- Comprobar el estado editorial y la fecha del preprint de Khreis et al. (2026) antes de tratarlo como antecedente consolidado.
-- Justificar la agrupación binaria con literatura y supervisión clínica; verificar especialmente la interpretación experimental de `akiec` y evitar formularla como diagnóstico.
-- Completar la revisión crítica de HAM10000: distribución, múltiples imágenes por lesión, adquisición, sesgos y límites de generalización.
-- Revisar la afirmación de privacidad en arquitectura federada y separar claramente simulación, actualización de parámetros, secure aggregation y garantías de privacidad diferencial.
-- Después de revisar y versionar la caché handcrafted, actualizar el estado de resultados de “primera corrida” a “definitivo” o ejecutar la réplica trazable.
+En esta fase se revisaron las referencias anotadas, el protocolo experimental, la privacidad y la hoja de ruta. Se añadieron claves BibTeX a las entradas anotadas, se registró la consulta del estado de Khreis et al. (2026) y se corrigió el lenguaje clínico del mapeo binario, en especial `akiec`. Los documentos ahora explicitan que HAM10000 tiene múltiples imágenes por algunas lesiones y fuentes limitadas, y que una única corrida no aporta intervalos de confianza ni variación entre semillas. La trazabilidad de la caché handcrafted sigue pendiente; no se repitieron extracción ni experimentos.

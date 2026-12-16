@@ -15,7 +15,7 @@ No son cuatro clasificadores intercambiables: las dos decisiones son la represen
 
 ## Tarea experimental principal
 
-La primera comparación del proyecto es binaria y utiliza regresión logística en los extractores handcrafted, deep y fusion. La configuración `configs/ham10000_binary_label_map.json` asigna clase 0 a `nv`, `bkl`, `vasc` y `df`, y clase 1 a `mel`, `bcc` y `akiec`. La clase 1 agrupa lesiones malignas o premalignas. Es una propuesta configurable para el experimento, no una etiqueta clínica nueva.
+La primera comparación del proyecto es binaria y utiliza regresión logística en los extractores handcrafted, deep y fusion. La configuración `configs/ham10000_binary_label_map.json` asigna clase 0 a `nv`, `bkl`, `vasc` y `df`, y clase 1 a `mel`, `bcc` y `akiec`. Esta es una definición operacional sobre las etiquetas HAM10000; `akiec` agrupa queratosis actínica y carcinoma intraepitelial y no debe tratarse como una clase clínica homogénea. El mapeo es una decisión experimental configurable, no una indicación diagnóstica [protocolo](experimental_protocol.md).
 
 Las siete etiquetas originales permanecen en la metadata, particiones y cachés. El runner transforma `y` en memoria solo durante entrenamiento/evaluación. La opción `--task multiclass` permite la extensión posterior con las siete clases, sin cambiar ni invalidar características.
 
