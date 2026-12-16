@@ -41,7 +41,7 @@ These are **preliminary** pipeline checks on a small, artificially balanced samp
 
 This 350-image artifact remains a historical, preliminary seven-class smoke test from before fusion rejected invalid handcrafted components. It is not replaced by the main experiment. The separate full-cohort binary comparison is documented in [binary logistic extractor comparison](binary_logistic_comparison.md); its handcrafted cache provenance still needs review before that run is called definitive.
 
-The machine-readable report is [ham10000_subset_validation.json](../../data/artifacts/ham10000_subset_validation.json). Re-run with `--max-images 350` or a different cap; the script never uses the full metadata set by default.
+The machine-readable report was written locally to `data/artifacts/ham10000_subset_validation.json`; generated artifacts under `data/` are not versioned. Re-run with `--max-images 350` or a different cap; the script never uses the full metadata set by default.
 
 ## MPS and `libjpeg.9.dylib`
 

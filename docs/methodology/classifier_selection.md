@@ -72,15 +72,15 @@ Los demás atributos no fijados por el wrapper permanecen en los defaults de la 
 
 ## SVM RBF como futura referencia centralizada
 
-La SVM RBF está propuesta, pero no implementada en la comparación actual. No hay hiperparámetros actuales que documentar para el repositorio. Paula podría estudiar `C` (margen frente a errores), `gamma` (alcance del kernel), escalado, pesos de clase y selección en validación. Debe declarar la rejilla y el criterio de selección antes de evaluar test.
+La SVM RBF está propuesta, pero no implementada en la comparación actual. No hay hiperparámetros actuales que documentar para el repositorio. Una evaluación futura podría estudiar `C` (margen frente a errores), `gamma` (alcance del kernel), escalado, pesos de clase y selección en validación. Debe declarar la rejilla y el criterio de selección antes de evaluar test.
 
 El `SVC` estándar de scikit-learn no ofrece `partial_fit` ni se puede agregar promediando sus parámetros de forma compatible con la federación actual. Esta línea debe tratarse como comparación centralizada, salvo que el TFG formule e implemente otro método federado con un protocolo separado.
 
 ## Valores de la literatura y valores propios
 
-Los artículos de la bibliografía anotada usan clasificadores, representaciones y protocolos distintos. Ninguno proporciona una receta que se haya transferido sin cambios a este baseline. Cuando un valor numérico no aparece de forma explícita en el artículo o en la sección identificada, debe registrarse como **no especificado en la fuente consultada**, no inferirse a partir de resultados o defaults de una biblioteca. Véase el [itinerario de lectura](../references/README.md).
+Los artículos de la bibliografía anotada usan clasificadores, representaciones y protocolos distintos. Ninguno proporciona una receta que se haya transferido sin cambios a este baseline. Cuando un valor numérico no aparece de forma explícita en el artículo o en la sección identificada, debe registrarse como **no especificado en la fuente consultada**, no inferirse a partir de resultados o defaults de una biblioteca. Véase la [bibliografía anotada](../references/README.md#referencias-fundamentales).
 
-## Parámetros que Paula podría investigar
+## Parámetros que podrían investigarse
 
 Mantener la búsqueda en train/validación agrupados por lesión y reservar test para el informe final:
 

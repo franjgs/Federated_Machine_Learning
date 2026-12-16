@@ -35,6 +35,6 @@ Cada celda presenta `balanced accuracy / sensibilidad / especificidad / precisio
 
 ## Reproducibilidad
 
-El artefacto con configuración completa, versiones, mapeo, fallos, parámetros e IDs de entrenamiento está en [logistic_extractor_comparison.json](../../data/artifacts/logistic_extractor_comparison.json); las particiones comunes están en [logistic_comparison_partitions.csv](../../data/processed/logistic_comparison_partitions.csv). El entorno usado fue `federated-skin-lesion`, PyTorch 2.5.1, Torchvision 0.20.1 y OpenCV 4.10.0. MPS no estaba disponible en esta ejecución; ResNet18 corrió en CPU.
+El artefacto con configuración completa, versiones, mapeo, fallos, parámetros e IDs de entrenamiento se guardó localmente en `data/artifacts/logistic_extractor_comparison.json`; las particiones comunes se guardaron en `data/processed/logistic_comparison_partitions.csv`. Estos ficheros locales no se versionan. El entorno usado fue `federated-skin-lesion`, PyTorch 2.5.1, Torchvision 0.20.1 y OpenCV 4.10.0. MPS no estaba disponible en esta ejecución; ResNet18 corrió en CPU.
 
 La caché handcrafted preexistente no tenía manifiesto ni registro detallado de fallos; el informe identifica sus filas excluidas como `legacy_cache_excluded`. El reporte registra el commit base, pero el runner y el mapeo tenían cambios locales sin commit durante la corrida. Antes de declarar estos resultados definitivos, conviene revalidar la procedencia de esa caché y guardar una corrida asociada a un estado versionado del código.

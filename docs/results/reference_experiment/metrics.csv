@@ -1,0 +1,13 @@
+extractor,scenario,balanced_accuracy,macro_f1,sensitivity,specificity,roc_auc
+handcrafted,Inicial (seed),0.561664,0.552840,0.356410,0.766917,0.565067
+handcrafted,Federado,0.601104,0.607276,0.325641,0.876566,0.681608
+handcrafted,Centralizado (mismas muestras),0.576682,0.560425,0.410256,0.743108,0.597937
+handcrafted,Centralizado (todo train),0.604511,0.621656,0.266667,0.942356,0.760502
+deep,Inicial (seed),0.669530,0.685630,0.420513,0.918546,0.825913
+deep,Federado,0.671838,0.685918,0.430769,0.912907,0.835229
+deep,Centralizado (mismas muestras),0.730822,0.714586,0.605128,0.856516,0.833168
+deep,Centralizado (todo train),0.686283,0.698821,0.461538,0.911028,0.835154
+fusion,Inicial (seed),0.674687,0.689735,0.433333,0.916040,0.835266
+fusion,Federado,0.692978,0.706199,0.471795,0.914160,0.843092
+fusion,Centralizado (mismas muestras),0.701330,0.702112,0.517949,0.884712,0.833086
+fusion,Centralizado (todo train),0.678191,0.693756,0.438462,0.917920,0.841045
