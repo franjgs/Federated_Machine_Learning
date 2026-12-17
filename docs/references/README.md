@@ -1,6 +1,6 @@
 # Bibliografía anotada
 
-Las cuatro referencias fundamentales introducen el área y las representaciones
+Las cinco referencias fundamentales introducen el área y las representaciones
 del proyecto. El resto ofrece contexto sobre datos, evaluación, federación y
 privacidad. Las métricas de artículos con datasets y particiones diferentes no
 son directamente comparables con este experimento.
@@ -78,6 +78,27 @@ Learning Feature Fusion via Mutual Information Measures*.
   fusión por MI del artículo es distinta de la concatenación de vectores que
   usa este repositorio.
 - **Artículo:** [Entropy, DOI](https://doi.org/10.3390/e22040484) · [texto completo en PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC7516968/).
+
+### Sonune et al. (2026): clasificadores híbridos y XAI
+
+*Interpretable Skin Cancer Identification Using a Hybrid Deep Learning and XAI
+Framework on HAM10000*.
+
+- **Estudia:** clasificación multiclase de siete etiquetas HAM10000 con
+  embeddings de tres CNN congeladas y seis clasificadores clásicos; aplica
+  validación cruzada estratificada y análisis XAI.
+- **Tabla 2:** Logistic Regression (L2, `C=1`, `lbfgs`, `max_iter=1000`), SVM
+  lineal (`C=1`, `probability=True`), SVM RBF (`C=1`, `gamma='scale'`,
+  `probability=True`), Random Forest (100 árboles, Gini, `max_depth=None`) y
+  KNN (5 vecinos, distancia euclídea, `weights='distance'`).
+- **Uso en este TFG:** hiperparámetros de partida para una comparación
+  centralizada sobre una representación común, no valores óptimos asumidos
+  para nuestro protocolo. El artículo usa siete clases y el escenario principal
+  actual es binario.
+- **Compatibilidad federada:** SVM RBF no encaja directamente en el agregador
+  actual, que combina coeficientes e intercepto de un clasificador lineal
+  incremental; su estado de kernel no se agrega mediante ese mecanismo.
+- **Artículo:** [Bioengineering 13(6), 677, DOI](https://doi.org/10.3390/bioengineering13060677) · [PDF de acceso abierto, Tabla 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13295699/pdf/#page=7) · [texto completo en PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13295699/).
 
 ## Bibliografía complementaria
 

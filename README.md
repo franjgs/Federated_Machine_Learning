@@ -89,6 +89,7 @@ La [hoja de ruta detallada](docs/roadmap.md) y los documentos técnicos describe
 - **Handcrafted:** Khreis et al. (2026), preprint, *[A Machine Vision Approach to Preliminary Skin Lesion Assessments](https://arxiv.org/abs/2601.15539)*. Características manuales inspiradas en ABCD.
 - **Deep feature extraction:** Usama et al. (2022), *[Multi-Class Skin Lesions Classification Using Deep Features](https://doi.org/10.3390/s22218311)*. Extracción de activaciones CNN y clasificación posterior.
 - **Feature fusion:** Almaraz-Damian et al. (2020), *[Melanoma and Nevus Skin Lesion Classification Using Handcraft and Deep Learning Feature Fusion via Mutual Information Measures](https://doi.org/10.3390/e22040484)*. Fusión de descriptores manuales y profundos; el artículo usa selección por información mutua, mientras que aquí se concatenan los vectores.
+- **Comparación de clasificadores:** Sonune et al. (2026), *[Interpretable Skin Cancer Identification Using a Hybrid Deep Learning and XAI Framework on HAM10000](https://doi.org/10.3390/bioengineering13060677)*. Su Tabla 2 ofrece puntos de partida para una comparación centralizada; el estudio es multiclase (siete clases) y SVM RBF no es agregable directamente por el mecanismo federado actual.
 
 Las demás referencias y las notas de lectura están en [bibliografía complementaria](docs/references/README.md#bibliografía-complementaria) y [BibTeX](docs/references/references.bib).
 
