@@ -5,3 +5,5 @@ El [experimento de referencia reproducible](reference_experiment/README.md) es u
 La comparación de [backbones y clasificadores configurables](configurable_backbones_classifiers.md) tiene sus métricas empaquetadas en [`backbone_classifier_comparison/`](backbone_classifier_comparison/README.md), con tablas separadas para umbral fijo y umbral F1 elegido en validación, visualizaciones y manifiesto de trazabilidad.
 
 El smoke test reducido de 403 imágenes se conserva por separado en [el registro histórico](historical_configurable_backbones_smoke_test.md) y queda excluido de las tablas de las doce corridas completas.
+
+El [experimento de referencia con clientes persistentes](persistent_clients_experiment/README.md) guarda calendario, resultados por extractor, métricas, gráficos y estimación de comunicación sin repetir extracción.

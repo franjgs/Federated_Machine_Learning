@@ -1,0 +1,69 @@
+{
+  "source_commit": "e2ae49c1f68622196bd914237579afe629c663a7",
+  "source_worktree_included_uncommitted_feature_branch_changes": true,
+  "partition_file": "docs/results/reference_experiment/logistic_comparison_partitions.csv",
+  "partition_sha256": "77b661f95c669842eac344f163ba2a8047eb395bb85fc7d82931a317a1de4ea7",
+  "participation_calendar_sha256": "20f7798c3f1dc92c772e4a91a1f38a3513edc38310a285b467f7e252468024ee",
+  "task": "binary",
+  "client_mode": "persistent",
+  "backbone": "resnet18",
+  "preprocessing": "torchvision",
+  "classifier": "logistic_sgd",
+  "random_state": 42,
+  "partition_sizes": {
+    "seed": 486,
+    "pool": 6467,
+    "validation": 989,
+    "test": 1986
+  },
+  "federated_config": {
+    "rounds": 10,
+    "clients_per_round": 10,
+    "samples_per_client": null,
+    "initial_epochs": 20,
+    "local_epochs": 1,
+    "client_selection": "uniform_persistent_lesion_nodes_without_label_access",
+    "client_class_bias": null,
+    "server_lr": 0.3
+  },
+  "cache_trace": {
+    "handcrafted": {
+      "cache_path": "data/processed/features_cache.parquet",
+      "manifest_path": "data/processed/features_cache.parquet.json",
+      "cache_reused": true,
+      "provenance": null
+    },
+    "deep": {
+      "cache_path": "data/processed/features_cache.deep.parquet",
+      "manifest_path": "data/processed/features_cache.deep.parquet.json",
+      "cache_reused": true,
+      "provenance": null
+    },
+    "fusion": {
+      "cache_path": "data/processed/features_cache.fusion.parquet",
+      "manifest_path": "data/processed/features_cache.fusion.parquet.json",
+      "cache_reused": true,
+      "provenance": {
+        "method": "in_memory_component_cache_concatenation",
+        "valid_rows": 9928,
+        "full_image_extraction": false
+      }
+    }
+  },
+  "failure_counts_by_extractor": {
+    "handcrafted": {},
+    "deep": {},
+    "fusion": {}
+  },
+  "software_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "scikit-image": "0.24.0",
+    "pyarrow": "18.1.0",
+    "opencv": "4.10.0"
+  },
+  "requested_device": "auto"
+}

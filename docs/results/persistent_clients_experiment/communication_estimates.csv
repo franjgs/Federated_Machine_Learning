@@ -1,0 +1,4 @@
+extractor,dimension,updates,estimated_bytes_per_update_bidirectional,estimated_communication_bytes_total,unique_pool_images_used,unique_participating_clients
+handcrafted,11,100,192,19200,138,99
+deep,512,100,8208,820800,138,99
+fusion,523,100,8384,838400,138,99

@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 from federated_skin.data.splits import df_to_xy
-from federated_skin.federation.clients import MobileFleetSimulator
+from federated_skin.federation.clients import MobileFleetSimulator, PersistentMobileFleetSimulator
 from federated_skin.reporting.metrics import apply_label_mapping, classification_metrics
 
 
@@ -45,8 +45,32 @@ def _metrics_at_threshold(y: np.ndarray, scores: np.ndarray, threshold: float) -
 
 
 def _client_sample_ids(pool_df: pd.DataFrame, *, random_state: int, rounds: int,
-                       clients: int, samples_per_client: int, class_bias: float) -> tuple[set[str], list[dict[str, Any]]]:
+                       clients: int, samples_per_client: int, class_bias: float,
+                       client_mode: str = "transient",
+                       persistent_calendar: list[dict[str, Any]] | None = None) -> tuple[set[str], list[dict[str, Any]]]:
     pool_df = pool_df.reset_index(drop=True)
+    if client_mode == "persistent":
+        calendar = persistent_calendar
+        if calendar is None:
+            calendar = PersistentMobileFleetSimulator(pool_df, random_state=random_state).generate_participation_calendar(
+                rounds, clients
+            )
+        pool_ids = set(pool_df.image_id.astype(str))
+        selected: set[str] = set()
+        assignments: list[dict[str, Any]] = []
+        for item in calendar:
+            ids = list(map(str, item["image_ids"]))
+            if not set(ids).issubset(pool_ids):
+                raise ValueError("Persistent calendar contains images outside the pool.")
+            rows = pool_df[pool_df.image_id.astype(str).isin(ids)]
+            if rows.empty or rows.lesion_id.astype(str).nunique() != 1 or str(rows.lesion_id.iloc[0]) != str(item["lesion_id"]):
+                raise ValueError("Persistent calendar breaks lesion-to-client identity.")
+            selected.update(ids)
+            assignments.append({"round": int(item["round"]), "client_id": int(item["client_id"]),
+                                "lesion_id": str(item["lesion_id"]), "image_ids": ids})
+        return selected, assignments
+    if client_mode != "transient":
+        raise ValueError("client_mode must be 'transient' or 'persistent'.")
     fleet = MobileFleetSimulator(pool_df, random_state=random_state)
     selected: set[str] = set()
     assignments: list[dict[str, Any]] = []
@@ -72,6 +96,8 @@ def run_centralized_classifier_baselines(
     clients: int = 10,
     samples_per_client: int = 8,
     class_bias: float = 0.6,
+    client_mode: str = "transient",
+    persistent_calendar: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Evaluate seed-only, federated-sample-equivalent, and all-training cohorts.
 
@@ -83,6 +109,7 @@ def run_centralized_classifier_baselines(
     selected_ids, assignments = _client_sample_ids(
         pool_df, random_state=random_state, rounds=rounds, clients=clients,
         samples_per_client=samples_per_client, class_bias=class_bias,
+        client_mode=client_mode, persistent_calendar=persistent_calendar,
     )
     same_train = pd.concat([seed_df, pool_df[pool_df.image_id.astype(str).isin(selected_ids)]], ignore_index=True)
     all_train = pd.concat([seed_df, pool_df], ignore_index=True)
@@ -122,6 +149,7 @@ def run_centralized_classifier_baselines(
         }
     return {
         "classifier": classifier,
+        "client_mode": client_mode,
         "parameters": CLASSIFIER_PARAMETERS[classifier],
         "federated_status": "centralized_reference_only; no federated aggregation",
         "round_assignments": assignments,

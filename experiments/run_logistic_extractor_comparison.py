@@ -28,6 +28,7 @@ from federated_skin.data.feature_dataset_builder import FeatureDatasetBuilder  #
 from federated_skin.data.metadata import load_metadata  # noqa: E402
 from federated_skin.federation.logistic_baselines import run_logistic_baselines  # noqa: E402
 from federated_skin.federation.centralized_classifiers import run_centralized_classifier_baselines  # noqa: E402
+from federated_skin.federation.clients import PersistentMobileFleetSimulator  # noqa: E402
 from federated_skin.vision.extractors import (  # noqa: E402
     DenseNet201Extractor, FusionExtractor, HandcraftedExtractor, ResNet18Extractor,
 )
@@ -43,6 +44,7 @@ def build_fusion_from_component_caches(
     cache_base: Path,
     extractor: FusionExtractor,
     image_ids: set[str] | None = None,
+    persist: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Concatenate already extracted valid component caches; never re-read images."""
     hc_features = sorted((c for c in handcrafted_frame if c.startswith("f")), key=lambda c: int(c[1:]))
@@ -80,9 +82,10 @@ def build_fusion_from_component_caches(
 
     builder = FeatureDatasetBuilder(metadata_path, images_dir, extractor=extractor)
     cache_path, manifest_path, failures_path = builder._cache_paths(cache_base)
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    fused.to_parquet(cache_path, index=False)
-    manifest_path.write_text(json.dumps(builder._metadata_manifest(), indent=2, ensure_ascii=False), encoding="utf-8")
+    if persist:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        fused.to_parquet(cache_path, index=False)
+        manifest_path.write_text(json.dumps(builder._metadata_manifest(), indent=2, ensure_ascii=False), encoding="utf-8")
     failures_frame = pd.DataFrame(failures, columns=["image_id", "lesion_id", "dx", "failure_type", "reason"])
     failures_frame.to_csv(failures_path, index=False)
     return fused, failures_frame
@@ -99,6 +102,8 @@ def main() -> None:
                         help="Dispositivo de extracción; use mps para fijar Apple Metal explícitamente.")
     parser.add_argument("--classifier", choices=("logistic_sgd", "logistic_lbfgs", "svm_rbf"),
                         default="logistic_sgd")
+    parser.add_argument("--client-mode", choices=("transient", "persistent"), default="transient",
+                        help="Transientes conservan el muestreo histórico; persistent asigna un nodo por lesion_id.")
     parser.add_argument("--partition-file", type=Path, default=REFERENCE_PARTITIONS,
                         help="Particiones fijas del experimento de referencia.")
     parser.add_argument("--max-images-per-partition", type=int, default=None,
@@ -185,7 +190,8 @@ def main() -> None:
             selected.append(group[group.lesion_id.astype(str).isin(chosen)])
         partition = pd.concat(selected, ignore_index=True)
     expected_ids = set(partition.image_id.astype(str))
-    artifact_dir = ARTIFACTS_DIR / "configurable_experiments"
+    artifact_dir = (ARTIFACTS_DIR / "persistent_clients_experiment" if args.client_mode == "persistent"
+                    else ARTIFACTS_DIR / "configurable_experiments")
     artifact_dir.mkdir(parents=True, exist_ok=True)
     PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
     handcrafted = HandcraftedExtractor()
@@ -219,6 +225,11 @@ def main() -> None:
                                         image_ids=expected_ids if extract_new_backbone else None,
                                         progress_callback=report_progress if extract_new_backbone else None)
         cache_path, manifest_path, _ = builder._cache_paths(source_cache)
+        if args.client_mode == "persistent" and not cache_path.exists():
+            raise FileNotFoundError(
+                f"Persistent-client run requires the existing feature cache {cache_path}; "
+                "feature extraction is disabled in this mode."
+            )
         cache_hit = cache_path.exists()
         datasets[name] = builder.build_or_load(source_cache)
         provenance_path = cache_path.with_suffix(cache_path.suffix + ".provenance.json")
@@ -240,6 +251,7 @@ def main() -> None:
     fusion_frame, fusion_failures = build_fusion_from_component_caches(
         datasets["handcrafted"], datasets["deep"], METADATA_PATH, IMAGES_DIR,
         cache_base, extractor_objects["fusion"], selected_image_ids,
+        persist=args.client_mode != "persistent",
     )
     datasets["fusion"] = fusion_frame
     fusion_cache_path, fusion_manifest_path, _ = FeatureDatasetBuilder(
@@ -248,9 +260,10 @@ def main() -> None:
     cache_trace["fusion"] = {
         "cache_path": str(fusion_cache_path.relative_to(ROOT)),
         "manifest_path": str(fusion_manifest_path.relative_to(ROOT)),
-        "cache_reused": False,
-        "provenance": {"method": "component_cache_concatenation", "valid_rows": len(fusion_frame),
-                       "full_image_extraction": False},
+        "cache_reused": fusion_cache_path.exists(),
+        "provenance": {"method": ("in_memory_component_cache_concatenation" if args.client_mode == "persistent"
+                                    else "component_cache_concatenation"),
+                       "valid_rows": len(fusion_frame), "full_image_extraction": False},
     }
     failure_counts["fusion"] = ({"invalid_component": len(fusion_failures)} if not fusion_failures.empty else {})
     print(f"fusion: {len(fusion_frame)} muestras válidas, {len(fusion_failures)} fallos de componentes")
@@ -278,6 +291,12 @@ def main() -> None:
     test = common_reference[common_reference.partition == "test"].copy()
     partition_path = args.partition_file
 
+    persistent_calendar = None
+    if args.client_mode == "persistent":
+        fleet = PersistentMobileFleetSimulator(pool, random_state=args.random_state)
+        persistent_calendar = fleet.generate_participation_calendar(args.rounds, args.clients)
+        fleet.save_calendar(persistent_calendar, str(artifact_dir / "persistent_participation_calendar.csv"))
+
     if args.task == "binary":
         map_config = json.loads(args.binary_label_map.read_text(encoding="utf-8"))
         label_mapping = map_config["mapping"]
@@ -296,6 +315,7 @@ def main() -> None:
     report: dict[str, object] = {
         "protocol_version": 3,
         "task": args.task,
+        "client_mode": args.client_mode,
         "extractors": {},
         "common_image_count": len(common_ids),
         "failure_counts_by_extractor": failure_counts,
@@ -316,8 +336,12 @@ def main() -> None:
         "software_versions": {},
         "partition_sizes": {"seed": len(seed), "pool": len(pool), "validation": len(validation), "test": len(test)},
         "federated_config": {"rounds": args.rounds, "clients_per_round": args.clients,
-                             "samples_per_client": args.samples_per_client, "local_epochs": args.local_epochs,
-                             "client_class_bias": 0.6, "server_lr": 0.3},
+                             "samples_per_client": (args.samples_per_client if args.client_mode == "transient" else None),
+                             "initial_epochs": args.initial_epochs, "local_epochs": args.local_epochs,
+                             "client_selection": ("label_biased_transient_image_sample" if args.client_mode == "transient"
+                                                  else "uniform_persistent_lesion_nodes_without_label_access"),
+                             "client_class_bias": (0.6 if args.client_mode == "transient" else None),
+                             "server_lr": 0.3},
         "backbone": args.backbone,
         "preprocessing": args.preprocessing,
         "requested_device": args.device,
@@ -346,14 +370,19 @@ def main() -> None:
                 by_part["seed"], by_part["pool"], by_part["validation"], by_part["test"],
                 random_state=args.random_state, initial_epochs=args.initial_epochs,
                 rounds=args.rounds, clients_per_round=args.clients,
-                samples_per_client=args.samples_per_client, local_epochs=args.local_epochs,
-                label_mapping=label_mapping,
+                samples_per_client=(args.samples_per_client if args.client_mode == "transient" else 0),
+                local_epochs=args.local_epochs, class_bias=(0.6 if args.client_mode == "transient" else 0.0),
+                label_mapping=label_mapping, client_mode=args.client_mode,
+                persistent_calendar=persistent_calendar,
             )
         else:
             result = run_centralized_classifier_baselines(
                 args.classifier, by_part["seed"], by_part["pool"], by_part["validation"], by_part["test"],
                 label_mapping=label_mapping, random_state=args.random_state, rounds=args.rounds,
-                clients=args.clients, samples_per_client=args.samples_per_client,
+                clients=args.clients,
+                samples_per_client=(args.samples_per_client if args.client_mode == "transient" else 0),
+                class_bias=(0.6 if args.client_mode == "transient" else 0.0),
+                client_mode=args.client_mode, persistent_calendar=persistent_calendar,
             )
             history = pd.DataFrame()
         report["extractors"][name] = {
@@ -370,6 +399,8 @@ def main() -> None:
             print(f"{name} ({args.classifier}): escenarios {list(result['scenarios'])}")
 
     output_stem = f"{args.backbone}_{args.preprocessing}_{args.classifier}"
+    if args.client_mode == "persistent":
+        output_stem += "_persistent"
     (artifact_dir / f"{output_stem}.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8"
     )

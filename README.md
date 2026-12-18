@@ -7,6 +7,7 @@ La aportación del proyecto es diseñar, implementar y evaluar un protocolo hosp
 - [Referencias fundamentales](docs/references/README.md#referencias-fundamentales): marco introductorio y las tres representaciones.
 - [Experimento de referencia reproducible](docs/results/reference_experiment/README.md): configuración, métricas y límites de una ejecución.
 - [Comparación configurable de backbones y clasificadores](docs/results/configurable_backbones_classifiers.md): adaptación binaria del protocolo híbrido de Sonune et al.
+- [Clientes edge persistentes](docs/methodology/persistent_edge_clients.md): simulación reproducible de un nodo por lesión y evaluación hospital-edge.
 - [Hoja de ruta del desarrollo](docs/roadmap.md): estado y siguientes líneas de trabajo.
 
 ## 1. Objetivos del proyecto
@@ -39,7 +40,7 @@ Las particiones experimentales se agrupan por `lesion_id`. El clasificador `logi
 
 ## 4. Estado actual de la implementación
 
-**Disponible:** extractores modulares handcrafted, deep y fusion; clasificador lineal incremental; simulación de clientes; agregación ponderada; particiones agrupadas por lesión; y runner de comparación.
+**Disponible:** extractores modulares handcrafted, deep y fusion; clasificador lineal incremental; simuladores de clientes temporales y persistentes; agregación ponderada por número de muestras; particiones agrupadas por lesión; y runner de comparación.
 
 **Pendiente de investigación y desarrollo:** evaluar y seleccionar clasificadores; evaluar el aprendizaje federado; investigar protecciones para el modelo y los datos privados; y evolucionar hacia procesos y nodos hospital-edge distribuidos.
 

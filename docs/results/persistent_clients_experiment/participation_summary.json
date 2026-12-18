@@ -1,0 +1,2654 @@
+{
+  "handcrafted": {
+    "population_clients": 4846,
+    "unique_participating_clients": 99,
+    "unique_participating_lesions": 99,
+    "unique_pool_images_used": 138,
+    "unique_training_lesions_including_seed": 471,
+    "unique_training_images_including_seed": 624,
+    "unique_participating_images_per_client": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.393939393939394,
+      "max": 3
+    },
+    "pool_images_per_client_population": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.3345026826248452,
+      "max": 6
+    },
+    "participation_frequency_rounds": {
+      "min": 0,
+      "median": 0.0,
+      "mean": 0.020635575732562937,
+      "max": 2,
+      "frequency_histogram": {
+        "0": 4747,
+        "1": 98,
+        "2": 1
+      }
+    },
+    "offline_label_distribution_unique_pool_images": {
+      "akiec": 6,
+      "bcc": 9,
+      "bkl": 9,
+      "mel": 25,
+      "nv": 88,
+      "vasc": 1
+    },
+    "federated_updates": 100,
+    "estimated_communication_bytes_per_update_bidirectional": 192,
+    "estimated_communication_bytes_total": 19200,
+    "communication_estimate_assumptions": "float64 global coefficient/intercept downlink and returned state uplink; excludes protocol/transport overhead",
+    "calendar": [
+      {
+        "round": 1,
+        "client_id": 912,
+        "lesion_id": "HAM_0001410",
+        "image_ids": [
+          "ISIC_0029143",
+          "ISIC_0024830"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 204,
+        "lesion_id": "HAM_0000315",
+        "image_ids": [
+          "ISIC_0027474"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2253,
+        "lesion_id": "HAM_0003506",
+        "image_ids": [
+          "ISIC_0033336",
+          "ISIC_0033405",
+          "ISIC_0034188"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2006,
+        "lesion_id": "HAM_0003123",
+        "image_ids": [
+          "ISIC_0028816",
+          "ISIC_0028232"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1828,
+        "lesion_id": "HAM_0002841",
+        "image_ids": [
+          "ISIC_0032982",
+          "ISIC_0033196",
+          "ISIC_0032653"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 839,
+        "lesion_id": "HAM_0001299",
+        "image_ids": [
+          "ISIC_0031208",
+          "ISIC_0026545"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4467,
+        "lesion_id": "HAM_0007019",
+        "image_ids": [
+          "ISIC_0029454"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 712,
+        "lesion_id": "HAM_0001102",
+        "image_ids": [
+          "ISIC_0029903"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4837,
+        "lesion_id": "HAM_0007612",
+        "image_ids": [
+          "ISIC_0025688"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 3456,
+        "lesion_id": "HAM_0005414",
+        "image_ids": [
+          "ISIC_0027054"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 260,
+        "lesion_id": "HAM_0000402",
+        "image_ids": [
+          "ISIC_0033837",
+          "ISIC_0032612",
+          "ISIC_0034039"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 244,
+        "lesion_id": "HAM_0000378",
+        "image_ids": [
+          "ISIC_0032388",
+          "ISIC_0031973"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 767,
+        "lesion_id": "HAM_0001184",
+        "image_ids": [
+          "ISIC_0028330"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1791,
+        "lesion_id": "HAM_0002786",
+        "image_ids": [
+          "ISIC_0029258"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1905,
+        "lesion_id": "HAM_0002961",
+        "image_ids": [
+          "ISIC_0031947"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4139,
+        "lesion_id": "HAM_0006501",
+        "image_ids": [
+          "ISIC_0025873"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 217,
+        "lesion_id": "HAM_0000333",
+        "image_ids": [
+          "ISIC_0029098"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4597,
+        "lesion_id": "HAM_0007230",
+        "image_ids": [
+          "ISIC_0031164"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1628,
+        "lesion_id": "HAM_0002522",
+        "image_ids": [
+          "ISIC_0028382"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4464,
+        "lesion_id": "HAM_0007016",
+        "image_ids": [
+          "ISIC_0027838"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3436,
+        "lesion_id": "HAM_0005380",
+        "image_ids": [
+          "ISIC_0027464"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1805,
+        "lesion_id": "HAM_0002809",
+        "image_ids": [
+          "ISIC_0026139",
+          "ISIC_0027967",
+          "ISIC_0024338"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3679,
+        "lesion_id": "HAM_0005773",
+        "image_ids": [
+          "ISIC_0031096"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4827,
+        "lesion_id": "HAM_0007596",
+        "image_ids": [
+          "ISIC_0033223",
+          "ISIC_0032764"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2278,
+        "lesion_id": "HAM_0003547",
+        "image_ids": [
+          "ISIC_0027921"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 53,
+        "lesion_id": "HAM_0000081",
+        "image_ids": [
+          "ISIC_0028072"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1307,
+        "lesion_id": "HAM_0002026",
+        "image_ids": [
+          "ISIC_0027524"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3462,
+        "lesion_id": "HAM_0005423",
+        "image_ids": [
+          "ISIC_0025503"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2787,
+        "lesion_id": "HAM_0004351",
+        "image_ids": [
+          "ISIC_0034193"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2276,
+        "lesion_id": "HAM_0003545",
+        "image_ids": [
+          "ISIC_0029718"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1273,
+        "lesion_id": "HAM_0001976",
+        "image_ids": [
+          "ISIC_0026586",
+          "ISIC_0025732"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1763,
+        "lesion_id": "HAM_0002738",
+        "image_ids": [
+          "ISIC_0029438"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2757,
+        "lesion_id": "HAM_0004302",
+        "image_ids": [
+          "ISIC_0033029",
+          "ISIC_0028582"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 837,
+        "lesion_id": "HAM_0001297",
+        "image_ids": [
+          "ISIC_0030135",
+          "ISIC_0030941"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 759,
+        "lesion_id": "HAM_0001172",
+        "image_ids": [
+          "ISIC_0024821"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 3112,
+        "lesion_id": "HAM_0004859",
+        "image_ids": [
+          "ISIC_0033812",
+          "ISIC_0033653"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 792,
+        "lesion_id": "HAM_0001223",
+        "image_ids": [
+          "ISIC_0030789"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2940,
+        "lesion_id": "HAM_0004585",
+        "image_ids": [
+          "ISIC_0032881"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2817,
+        "lesion_id": "HAM_0004395",
+        "image_ids": [
+          "ISIC_0025206"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2166,
+        "lesion_id": "HAM_0003373",
+        "image_ids": [
+          "ISIC_0024515",
+          "ISIC_0031450"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 355,
+        "lesion_id": "HAM_0000544",
+        "image_ids": [
+          "ISIC_0031810"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3763,
+        "lesion_id": "HAM_0005907",
+        "image_ids": [
+          "ISIC_0027623"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4392,
+        "lesion_id": "HAM_0006904",
+        "image_ids": [
+          "ISIC_0027281",
+          "ISIC_0027291"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 1022,
+        "lesion_id": "HAM_0001581",
+        "image_ids": [
+          "ISIC_0027288"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3100,
+        "lesion_id": "HAM_0004842",
+        "image_ids": [
+          "ISIC_0026854"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 645,
+        "lesion_id": "HAM_0000996",
+        "image_ids": [
+          "ISIC_0027122",
+          "ISIC_0031340",
+          "ISIC_0024793"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4522,
+        "lesion_id": "HAM_0007110",
+        "image_ids": [
+          "ISIC_0026861"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2401,
+        "lesion_id": "HAM_0003738",
+        "image_ids": [
+          "ISIC_0032139",
+          "ISIC_0031243"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2962,
+        "lesion_id": "HAM_0004622",
+        "image_ids": [
+          "ISIC_0028666"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 4729,
+        "lesion_id": "HAM_0007441",
+        "image_ids": [
+          "ISIC_0024548"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1575,
+        "lesion_id": "HAM_0002439",
+        "image_ids": [
+          "ISIC_0031083"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 569,
+        "lesion_id": "HAM_0000880",
+        "image_ids": [
+          "ISIC_0033089",
+          "ISIC_0033562"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 375,
+        "lesion_id": "HAM_0000577",
+        "image_ids": [
+          "ISIC_0026385"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1866,
+        "lesion_id": "HAM_0002901",
+        "image_ids": [
+          "ISIC_0028722"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 2370,
+        "lesion_id": "HAM_0003686",
+        "image_ids": [
+          "ISIC_0025386",
+          "ISIC_0024870"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 653,
+        "lesion_id": "HAM_0001009",
+        "image_ids": [
+          "ISIC_0029401"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1907,
+        "lesion_id": "HAM_0002963",
+        "image_ids": [
+          "ISIC_0032435"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 827,
+        "lesion_id": "HAM_0001279",
+        "image_ids": [
+          "ISIC_0032374"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 3113,
+        "lesion_id": "HAM_0004861",
+        "image_ids": [
+          "ISIC_0031153"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2277,
+        "lesion_id": "HAM_0003546",
+        "image_ids": [
+          "ISIC_0030006"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3714,
+        "lesion_id": "HAM_0005827",
+        "image_ids": [
+          "ISIC_0026119"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2988,
+        "lesion_id": "HAM_0004664",
+        "image_ids": [
+          "ISIC_0027566"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1332,
+        "lesion_id": "HAM_0002062",
+        "image_ids": [
+          "ISIC_0027400"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3032,
+        "lesion_id": "HAM_0004735",
+        "image_ids": [
+          "ISIC_0030000"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2910,
+        "lesion_id": "HAM_0004537",
+        "image_ids": [
+          "ISIC_0026361"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1716,
+        "lesion_id": "HAM_0002668",
+        "image_ids": [
+          "ISIC_0027224",
+          "ISIC_0026784"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2187,
+        "lesion_id": "HAM_0003407",
+        "image_ids": [
+          "ISIC_0026971"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 584,
+        "lesion_id": "HAM_0000903",
+        "image_ids": [
+          "ISIC_0024702"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1401,
+        "lesion_id": "HAM_0002173",
+        "image_ids": [
+          "ISIC_0030157"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4375,
+        "lesion_id": "HAM_0006873",
+        "image_ids": [
+          "ISIC_0033637",
+          "ISIC_0033566"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2005,
+        "lesion_id": "HAM_0003120",
+        "image_ids": [
+          "ISIC_0028593",
+          "ISIC_0029243"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1338,
+        "lesion_id": "HAM_0002074",
+        "image_ids": [
+          "ISIC_0032575",
+          "ISIC_0032793"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3786,
+        "lesion_id": "HAM_0005942",
+        "image_ids": [
+          "ISIC_0032679",
+          "ISIC_0032529",
+          "ISIC_0033119"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3108,
+        "lesion_id": "HAM_0004854",
+        "image_ids": [
+          "ISIC_0033777",
+          "ISIC_0033078",
+          "ISIC_0034055"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2211,
+        "lesion_id": "HAM_0003444",
+        "image_ids": [
+          "ISIC_0030249",
+          "ISIC_0028687",
+          "ISIC_0027120"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4562,
+        "lesion_id": "HAM_0007172",
+        "image_ids": [
+          "ISIC_0034130"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1799,
+        "lesion_id": "HAM_0002800",
+        "image_ids": [
+          "ISIC_0027089",
+          "ISIC_0026239"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2656,
+        "lesion_id": "HAM_0004144",
+        "image_ids": [
+          "ISIC_0027980"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 458,
+        "lesion_id": "HAM_0000708",
+        "image_ids": [
+          "ISIC_0024499"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1876,
+        "lesion_id": "HAM_0002917",
+        "image_ids": [
+          "ISIC_0032506"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 262,
+        "lesion_id": "HAM_0000404",
+        "image_ids": [
+          "ISIC_0031241"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2584,
+        "lesion_id": "HAM_0004023",
+        "image_ids": [
+          "ISIC_0029766"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 3286,
+        "lesion_id": "HAM_0005143",
+        "image_ids": [
+          "ISIC_0030303"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2193,
+        "lesion_id": "HAM_0003416",
+        "image_ids": [
+          "ISIC_0030379"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 542,
+        "lesion_id": "HAM_0000838",
+        "image_ids": [
+          "ISIC_0027029"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1728,
+        "lesion_id": "HAM_0002685",
+        "image_ids": [
+          "ISIC_0030593"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 4646,
+        "lesion_id": "HAM_0007308",
+        "image_ids": [
+          "ISIC_0026848"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2577,
+        "lesion_id": "HAM_0004014",
+        "image_ids": [
+          "ISIC_0029809"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1741,
+        "lesion_id": "HAM_0002705",
+        "image_ids": [
+          "ISIC_0025089",
+          "ISIC_0027178"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4089,
+        "lesion_id": "HAM_0006425",
+        "image_ids": [
+          "ISIC_0028530"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3241,
+        "lesion_id": "HAM_0005065",
+        "image_ids": [
+          "ISIC_0031256"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3758,
+        "lesion_id": "HAM_0005896",
+        "image_ids": [
+          "ISIC_0027735",
+          "ISIC_0024814"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1170,
+        "lesion_id": "HAM_0001811",
+        "image_ids": [
+          "ISIC_0028069",
+          "ISIC_0028579"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2169,
+        "lesion_id": "HAM_0003376",
+        "image_ids": [
+          "ISIC_0025394"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2020,
+        "lesion_id": "HAM_0003144",
+        "image_ids": [
+          "ISIC_0032135"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4598,
+        "lesion_id": "HAM_0007231",
+        "image_ids": [
+          "ISIC_0029114"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4415,
+        "lesion_id": "HAM_0006936",
+        "image_ids": [
+          "ISIC_0031829",
+          "ISIC_0027729"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2152,
+        "lesion_id": "HAM_0003349",
+        "image_ids": [
+          "ISIC_0028917"
+        ]
+      }
+    ]
+  },
+  "deep": {
+    "population_clients": 4846,
+    "unique_participating_clients": 99,
+    "unique_participating_lesions": 99,
+    "unique_pool_images_used": 138,
+    "unique_training_lesions_including_seed": 471,
+    "unique_training_images_including_seed": 624,
+    "unique_participating_images_per_client": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.393939393939394,
+      "max": 3
+    },
+    "pool_images_per_client_population": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.3345026826248452,
+      "max": 6
+    },
+    "participation_frequency_rounds": {
+      "min": 0,
+      "median": 0.0,
+      "mean": 0.020635575732562937,
+      "max": 2,
+      "frequency_histogram": {
+        "0": 4747,
+        "1": 98,
+        "2": 1
+      }
+    },
+    "offline_label_distribution_unique_pool_images": {
+      "akiec": 6,
+      "bcc": 9,
+      "bkl": 9,
+      "mel": 25,
+      "nv": 88,
+      "vasc": 1
+    },
+    "federated_updates": 100,
+    "estimated_communication_bytes_per_update_bidirectional": 8208,
+    "estimated_communication_bytes_total": 820800,
+    "communication_estimate_assumptions": "float64 global coefficient/intercept downlink and returned state uplink; excludes protocol/transport overhead",
+    "calendar": [
+      {
+        "round": 1,
+        "client_id": 912,
+        "lesion_id": "HAM_0001410",
+        "image_ids": [
+          "ISIC_0029143",
+          "ISIC_0024830"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 204,
+        "lesion_id": "HAM_0000315",
+        "image_ids": [
+          "ISIC_0027474"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2253,
+        "lesion_id": "HAM_0003506",
+        "image_ids": [
+          "ISIC_0033336",
+          "ISIC_0033405",
+          "ISIC_0034188"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2006,
+        "lesion_id": "HAM_0003123",
+        "image_ids": [
+          "ISIC_0028816",
+          "ISIC_0028232"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1828,
+        "lesion_id": "HAM_0002841",
+        "image_ids": [
+          "ISIC_0032982",
+          "ISIC_0033196",
+          "ISIC_0032653"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 839,
+        "lesion_id": "HAM_0001299",
+        "image_ids": [
+          "ISIC_0031208",
+          "ISIC_0026545"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4467,
+        "lesion_id": "HAM_0007019",
+        "image_ids": [
+          "ISIC_0029454"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 712,
+        "lesion_id": "HAM_0001102",
+        "image_ids": [
+          "ISIC_0029903"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4837,
+        "lesion_id": "HAM_0007612",
+        "image_ids": [
+          "ISIC_0025688"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 3456,
+        "lesion_id": "HAM_0005414",
+        "image_ids": [
+          "ISIC_0027054"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 260,
+        "lesion_id": "HAM_0000402",
+        "image_ids": [
+          "ISIC_0033837",
+          "ISIC_0032612",
+          "ISIC_0034039"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 244,
+        "lesion_id": "HAM_0000378",
+        "image_ids": [
+          "ISIC_0032388",
+          "ISIC_0031973"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 767,
+        "lesion_id": "HAM_0001184",
+        "image_ids": [
+          "ISIC_0028330"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1791,
+        "lesion_id": "HAM_0002786",
+        "image_ids": [
+          "ISIC_0029258"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1905,
+        "lesion_id": "HAM_0002961",
+        "image_ids": [
+          "ISIC_0031947"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4139,
+        "lesion_id": "HAM_0006501",
+        "image_ids": [
+          "ISIC_0025873"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 217,
+        "lesion_id": "HAM_0000333",
+        "image_ids": [
+          "ISIC_0029098"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4597,
+        "lesion_id": "HAM_0007230",
+        "image_ids": [
+          "ISIC_0031164"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1628,
+        "lesion_id": "HAM_0002522",
+        "image_ids": [
+          "ISIC_0028382"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4464,
+        "lesion_id": "HAM_0007016",
+        "image_ids": [
+          "ISIC_0027838"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3436,
+        "lesion_id": "HAM_0005380",
+        "image_ids": [
+          "ISIC_0027464"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1805,
+        "lesion_id": "HAM_0002809",
+        "image_ids": [
+          "ISIC_0026139",
+          "ISIC_0027967",
+          "ISIC_0024338"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3679,
+        "lesion_id": "HAM_0005773",
+        "image_ids": [
+          "ISIC_0031096"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4827,
+        "lesion_id": "HAM_0007596",
+        "image_ids": [
+          "ISIC_0033223",
+          "ISIC_0032764"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2278,
+        "lesion_id": "HAM_0003547",
+        "image_ids": [
+          "ISIC_0027921"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 53,
+        "lesion_id": "HAM_0000081",
+        "image_ids": [
+          "ISIC_0028072"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1307,
+        "lesion_id": "HAM_0002026",
+        "image_ids": [
+          "ISIC_0027524"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3462,
+        "lesion_id": "HAM_0005423",
+        "image_ids": [
+          "ISIC_0025503"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2787,
+        "lesion_id": "HAM_0004351",
+        "image_ids": [
+          "ISIC_0034193"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2276,
+        "lesion_id": "HAM_0003545",
+        "image_ids": [
+          "ISIC_0029718"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1273,
+        "lesion_id": "HAM_0001976",
+        "image_ids": [
+          "ISIC_0026586",
+          "ISIC_0025732"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1763,
+        "lesion_id": "HAM_0002738",
+        "image_ids": [
+          "ISIC_0029438"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2757,
+        "lesion_id": "HAM_0004302",
+        "image_ids": [
+          "ISIC_0033029",
+          "ISIC_0028582"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 837,
+        "lesion_id": "HAM_0001297",
+        "image_ids": [
+          "ISIC_0030135",
+          "ISIC_0030941"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 759,
+        "lesion_id": "HAM_0001172",
+        "image_ids": [
+          "ISIC_0024821"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 3112,
+        "lesion_id": "HAM_0004859",
+        "image_ids": [
+          "ISIC_0033812",
+          "ISIC_0033653"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 792,
+        "lesion_id": "HAM_0001223",
+        "image_ids": [
+          "ISIC_0030789"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2940,
+        "lesion_id": "HAM_0004585",
+        "image_ids": [
+          "ISIC_0032881"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2817,
+        "lesion_id": "HAM_0004395",
+        "image_ids": [
+          "ISIC_0025206"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2166,
+        "lesion_id": "HAM_0003373",
+        "image_ids": [
+          "ISIC_0024515",
+          "ISIC_0031450"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 355,
+        "lesion_id": "HAM_0000544",
+        "image_ids": [
+          "ISIC_0031810"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3763,
+        "lesion_id": "HAM_0005907",
+        "image_ids": [
+          "ISIC_0027623"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4392,
+        "lesion_id": "HAM_0006904",
+        "image_ids": [
+          "ISIC_0027281",
+          "ISIC_0027291"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 1022,
+        "lesion_id": "HAM_0001581",
+        "image_ids": [
+          "ISIC_0027288"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3100,
+        "lesion_id": "HAM_0004842",
+        "image_ids": [
+          "ISIC_0026854"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 645,
+        "lesion_id": "HAM_0000996",
+        "image_ids": [
+          "ISIC_0027122",
+          "ISIC_0031340",
+          "ISIC_0024793"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4522,
+        "lesion_id": "HAM_0007110",
+        "image_ids": [
+          "ISIC_0026861"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2401,
+        "lesion_id": "HAM_0003738",
+        "image_ids": [
+          "ISIC_0032139",
+          "ISIC_0031243"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2962,
+        "lesion_id": "HAM_0004622",
+        "image_ids": [
+          "ISIC_0028666"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 4729,
+        "lesion_id": "HAM_0007441",
+        "image_ids": [
+          "ISIC_0024548"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1575,
+        "lesion_id": "HAM_0002439",
+        "image_ids": [
+          "ISIC_0031083"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 569,
+        "lesion_id": "HAM_0000880",
+        "image_ids": [
+          "ISIC_0033089",
+          "ISIC_0033562"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 375,
+        "lesion_id": "HAM_0000577",
+        "image_ids": [
+          "ISIC_0026385"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1866,
+        "lesion_id": "HAM_0002901",
+        "image_ids": [
+          "ISIC_0028722"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 2370,
+        "lesion_id": "HAM_0003686",
+        "image_ids": [
+          "ISIC_0025386",
+          "ISIC_0024870"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 653,
+        "lesion_id": "HAM_0001009",
+        "image_ids": [
+          "ISIC_0029401"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1907,
+        "lesion_id": "HAM_0002963",
+        "image_ids": [
+          "ISIC_0032435"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 827,
+        "lesion_id": "HAM_0001279",
+        "image_ids": [
+          "ISIC_0032374"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 3113,
+        "lesion_id": "HAM_0004861",
+        "image_ids": [
+          "ISIC_0031153"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2277,
+        "lesion_id": "HAM_0003546",
+        "image_ids": [
+          "ISIC_0030006"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3714,
+        "lesion_id": "HAM_0005827",
+        "image_ids": [
+          "ISIC_0026119"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2988,
+        "lesion_id": "HAM_0004664",
+        "image_ids": [
+          "ISIC_0027566"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1332,
+        "lesion_id": "HAM_0002062",
+        "image_ids": [
+          "ISIC_0027400"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3032,
+        "lesion_id": "HAM_0004735",
+        "image_ids": [
+          "ISIC_0030000"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2910,
+        "lesion_id": "HAM_0004537",
+        "image_ids": [
+          "ISIC_0026361"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1716,
+        "lesion_id": "HAM_0002668",
+        "image_ids": [
+          "ISIC_0027224",
+          "ISIC_0026784"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2187,
+        "lesion_id": "HAM_0003407",
+        "image_ids": [
+          "ISIC_0026971"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 584,
+        "lesion_id": "HAM_0000903",
+        "image_ids": [
+          "ISIC_0024702"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1401,
+        "lesion_id": "HAM_0002173",
+        "image_ids": [
+          "ISIC_0030157"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4375,
+        "lesion_id": "HAM_0006873",
+        "image_ids": [
+          "ISIC_0033637",
+          "ISIC_0033566"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2005,
+        "lesion_id": "HAM_0003120",
+        "image_ids": [
+          "ISIC_0028593",
+          "ISIC_0029243"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1338,
+        "lesion_id": "HAM_0002074",
+        "image_ids": [
+          "ISIC_0032575",
+          "ISIC_0032793"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3786,
+        "lesion_id": "HAM_0005942",
+        "image_ids": [
+          "ISIC_0032679",
+          "ISIC_0032529",
+          "ISIC_0033119"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3108,
+        "lesion_id": "HAM_0004854",
+        "image_ids": [
+          "ISIC_0033777",
+          "ISIC_0033078",
+          "ISIC_0034055"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2211,
+        "lesion_id": "HAM_0003444",
+        "image_ids": [
+          "ISIC_0030249",
+          "ISIC_0028687",
+          "ISIC_0027120"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4562,
+        "lesion_id": "HAM_0007172",
+        "image_ids": [
+          "ISIC_0034130"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1799,
+        "lesion_id": "HAM_0002800",
+        "image_ids": [
+          "ISIC_0027089",
+          "ISIC_0026239"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2656,
+        "lesion_id": "HAM_0004144",
+        "image_ids": [
+          "ISIC_0027980"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 458,
+        "lesion_id": "HAM_0000708",
+        "image_ids": [
+          "ISIC_0024499"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1876,
+        "lesion_id": "HAM_0002917",
+        "image_ids": [
+          "ISIC_0032506"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 262,
+        "lesion_id": "HAM_0000404",
+        "image_ids": [
+          "ISIC_0031241"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2584,
+        "lesion_id": "HAM_0004023",
+        "image_ids": [
+          "ISIC_0029766"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 3286,
+        "lesion_id": "HAM_0005143",
+        "image_ids": [
+          "ISIC_0030303"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2193,
+        "lesion_id": "HAM_0003416",
+        "image_ids": [
+          "ISIC_0030379"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 542,
+        "lesion_id": "HAM_0000838",
+        "image_ids": [
+          "ISIC_0027029"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1728,
+        "lesion_id": "HAM_0002685",
+        "image_ids": [
+          "ISIC_0030593"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 4646,
+        "lesion_id": "HAM_0007308",
+        "image_ids": [
+          "ISIC_0026848"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2577,
+        "lesion_id": "HAM_0004014",
+        "image_ids": [
+          "ISIC_0029809"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1741,
+        "lesion_id": "HAM_0002705",
+        "image_ids": [
+          "ISIC_0025089",
+          "ISIC_0027178"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4089,
+        "lesion_id": "HAM_0006425",
+        "image_ids": [
+          "ISIC_0028530"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3241,
+        "lesion_id": "HAM_0005065",
+        "image_ids": [
+          "ISIC_0031256"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3758,
+        "lesion_id": "HAM_0005896",
+        "image_ids": [
+          "ISIC_0027735",
+          "ISIC_0024814"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1170,
+        "lesion_id": "HAM_0001811",
+        "image_ids": [
+          "ISIC_0028069",
+          "ISIC_0028579"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2169,
+        "lesion_id": "HAM_0003376",
+        "image_ids": [
+          "ISIC_0025394"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2020,
+        "lesion_id": "HAM_0003144",
+        "image_ids": [
+          "ISIC_0032135"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4598,
+        "lesion_id": "HAM_0007231",
+        "image_ids": [
+          "ISIC_0029114"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4415,
+        "lesion_id": "HAM_0006936",
+        "image_ids": [
+          "ISIC_0031829",
+          "ISIC_0027729"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2152,
+        "lesion_id": "HAM_0003349",
+        "image_ids": [
+          "ISIC_0028917"
+        ]
+      }
+    ]
+  },
+  "fusion": {
+    "population_clients": 4846,
+    "unique_participating_clients": 99,
+    "unique_participating_lesions": 99,
+    "unique_pool_images_used": 138,
+    "unique_training_lesions_including_seed": 471,
+    "unique_training_images_including_seed": 624,
+    "unique_participating_images_per_client": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.393939393939394,
+      "max": 3
+    },
+    "pool_images_per_client_population": {
+      "min": 1,
+      "median": 1.0,
+      "mean": 1.3345026826248452,
+      "max": 6
+    },
+    "participation_frequency_rounds": {
+      "min": 0,
+      "median": 0.0,
+      "mean": 0.020635575732562937,
+      "max": 2,
+      "frequency_histogram": {
+        "0": 4747,
+        "1": 98,
+        "2": 1
+      }
+    },
+    "offline_label_distribution_unique_pool_images": {
+      "akiec": 6,
+      "bcc": 9,
+      "bkl": 9,
+      "mel": 25,
+      "nv": 88,
+      "vasc": 1
+    },
+    "federated_updates": 100,
+    "estimated_communication_bytes_per_update_bidirectional": 8384,
+    "estimated_communication_bytes_total": 838400,
+    "communication_estimate_assumptions": "float64 global coefficient/intercept downlink and returned state uplink; excludes protocol/transport overhead",
+    "calendar": [
+      {
+        "round": 1,
+        "client_id": 912,
+        "lesion_id": "HAM_0001410",
+        "image_ids": [
+          "ISIC_0029143",
+          "ISIC_0024830"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 204,
+        "lesion_id": "HAM_0000315",
+        "image_ids": [
+          "ISIC_0027474"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2253,
+        "lesion_id": "HAM_0003506",
+        "image_ids": [
+          "ISIC_0033336",
+          "ISIC_0033405",
+          "ISIC_0034188"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 2006,
+        "lesion_id": "HAM_0003123",
+        "image_ids": [
+          "ISIC_0028816",
+          "ISIC_0028232"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1828,
+        "lesion_id": "HAM_0002841",
+        "image_ids": [
+          "ISIC_0032982",
+          "ISIC_0033196",
+          "ISIC_0032653"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 839,
+        "lesion_id": "HAM_0001299",
+        "image_ids": [
+          "ISIC_0031208",
+          "ISIC_0026545"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4467,
+        "lesion_id": "HAM_0007019",
+        "image_ids": [
+          "ISIC_0029454"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 712,
+        "lesion_id": "HAM_0001102",
+        "image_ids": [
+          "ISIC_0029903"
+        ]
+      },
+      {
+        "round": 1,
+        "client_id": 4837,
+        "lesion_id": "HAM_0007612",
+        "image_ids": [
+          "ISIC_0025688"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 3456,
+        "lesion_id": "HAM_0005414",
+        "image_ids": [
+          "ISIC_0027054"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 260,
+        "lesion_id": "HAM_0000402",
+        "image_ids": [
+          "ISIC_0033837",
+          "ISIC_0032612",
+          "ISIC_0034039"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 244,
+        "lesion_id": "HAM_0000378",
+        "image_ids": [
+          "ISIC_0032388",
+          "ISIC_0031973"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 767,
+        "lesion_id": "HAM_0001184",
+        "image_ids": [
+          "ISIC_0028330"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1791,
+        "lesion_id": "HAM_0002786",
+        "image_ids": [
+          "ISIC_0029258"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1905,
+        "lesion_id": "HAM_0002961",
+        "image_ids": [
+          "ISIC_0031947"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4139,
+        "lesion_id": "HAM_0006501",
+        "image_ids": [
+          "ISIC_0025873"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 217,
+        "lesion_id": "HAM_0000333",
+        "image_ids": [
+          "ISIC_0029098"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 4597,
+        "lesion_id": "HAM_0007230",
+        "image_ids": [
+          "ISIC_0031164"
+        ]
+      },
+      {
+        "round": 2,
+        "client_id": 1628,
+        "lesion_id": "HAM_0002522",
+        "image_ids": [
+          "ISIC_0028382"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4464,
+        "lesion_id": "HAM_0007016",
+        "image_ids": [
+          "ISIC_0027838"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3436,
+        "lesion_id": "HAM_0005380",
+        "image_ids": [
+          "ISIC_0027464"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1805,
+        "lesion_id": "HAM_0002809",
+        "image_ids": [
+          "ISIC_0026139",
+          "ISIC_0027967",
+          "ISIC_0024338"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3679,
+        "lesion_id": "HAM_0005773",
+        "image_ids": [
+          "ISIC_0031096"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 4827,
+        "lesion_id": "HAM_0007596",
+        "image_ids": [
+          "ISIC_0033223",
+          "ISIC_0032764"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2278,
+        "lesion_id": "HAM_0003547",
+        "image_ids": [
+          "ISIC_0027921"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 53,
+        "lesion_id": "HAM_0000081",
+        "image_ids": [
+          "ISIC_0028072"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 1307,
+        "lesion_id": "HAM_0002026",
+        "image_ids": [
+          "ISIC_0027524"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 3462,
+        "lesion_id": "HAM_0005423",
+        "image_ids": [
+          "ISIC_0025503"
+        ]
+      },
+      {
+        "round": 3,
+        "client_id": 2787,
+        "lesion_id": "HAM_0004351",
+        "image_ids": [
+          "ISIC_0034193"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2276,
+        "lesion_id": "HAM_0003545",
+        "image_ids": [
+          "ISIC_0029718"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1273,
+        "lesion_id": "HAM_0001976",
+        "image_ids": [
+          "ISIC_0026586",
+          "ISIC_0025732"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 1763,
+        "lesion_id": "HAM_0002738",
+        "image_ids": [
+          "ISIC_0029438"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2757,
+        "lesion_id": "HAM_0004302",
+        "image_ids": [
+          "ISIC_0033029",
+          "ISIC_0028582"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 837,
+        "lesion_id": "HAM_0001297",
+        "image_ids": [
+          "ISIC_0030135",
+          "ISIC_0030941"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 759,
+        "lesion_id": "HAM_0001172",
+        "image_ids": [
+          "ISIC_0024821"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 3112,
+        "lesion_id": "HAM_0004859",
+        "image_ids": [
+          "ISIC_0033812",
+          "ISIC_0033653"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 792,
+        "lesion_id": "HAM_0001223",
+        "image_ids": [
+          "ISIC_0030789"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2940,
+        "lesion_id": "HAM_0004585",
+        "image_ids": [
+          "ISIC_0032881"
+        ]
+      },
+      {
+        "round": 4,
+        "client_id": 2817,
+        "lesion_id": "HAM_0004395",
+        "image_ids": [
+          "ISIC_0025206"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2166,
+        "lesion_id": "HAM_0003373",
+        "image_ids": [
+          "ISIC_0024515",
+          "ISIC_0031450"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 355,
+        "lesion_id": "HAM_0000544",
+        "image_ids": [
+          "ISIC_0031810"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3763,
+        "lesion_id": "HAM_0005907",
+        "image_ids": [
+          "ISIC_0027623"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4392,
+        "lesion_id": "HAM_0006904",
+        "image_ids": [
+          "ISIC_0027281",
+          "ISIC_0027291"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 1022,
+        "lesion_id": "HAM_0001581",
+        "image_ids": [
+          "ISIC_0027288"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 3100,
+        "lesion_id": "HAM_0004842",
+        "image_ids": [
+          "ISIC_0026854"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 645,
+        "lesion_id": "HAM_0000996",
+        "image_ids": [
+          "ISIC_0027122",
+          "ISIC_0031340",
+          "ISIC_0024793"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 4522,
+        "lesion_id": "HAM_0007110",
+        "image_ids": [
+          "ISIC_0026861"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2401,
+        "lesion_id": "HAM_0003738",
+        "image_ids": [
+          "ISIC_0032139",
+          "ISIC_0031243"
+        ]
+      },
+      {
+        "round": 5,
+        "client_id": 2962,
+        "lesion_id": "HAM_0004622",
+        "image_ids": [
+          "ISIC_0028666"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 4729,
+        "lesion_id": "HAM_0007441",
+        "image_ids": [
+          "ISIC_0024548"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1575,
+        "lesion_id": "HAM_0002439",
+        "image_ids": [
+          "ISIC_0031083"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 569,
+        "lesion_id": "HAM_0000880",
+        "image_ids": [
+          "ISIC_0033089",
+          "ISIC_0033562"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 375,
+        "lesion_id": "HAM_0000577",
+        "image_ids": [
+          "ISIC_0026385"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1866,
+        "lesion_id": "HAM_0002901",
+        "image_ids": [
+          "ISIC_0028722"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 2370,
+        "lesion_id": "HAM_0003686",
+        "image_ids": [
+          "ISIC_0025386",
+          "ISIC_0024870"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 653,
+        "lesion_id": "HAM_0001009",
+        "image_ids": [
+          "ISIC_0029401"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 1907,
+        "lesion_id": "HAM_0002963",
+        "image_ids": [
+          "ISIC_0032435"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 827,
+        "lesion_id": "HAM_0001279",
+        "image_ids": [
+          "ISIC_0032374"
+        ]
+      },
+      {
+        "round": 6,
+        "client_id": 3113,
+        "lesion_id": "HAM_0004861",
+        "image_ids": [
+          "ISIC_0031153"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2277,
+        "lesion_id": "HAM_0003546",
+        "image_ids": [
+          "ISIC_0030006"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3714,
+        "lesion_id": "HAM_0005827",
+        "image_ids": [
+          "ISIC_0026119"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2988,
+        "lesion_id": "HAM_0004664",
+        "image_ids": [
+          "ISIC_0027566"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1332,
+        "lesion_id": "HAM_0002062",
+        "image_ids": [
+          "ISIC_0027400"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 3032,
+        "lesion_id": "HAM_0004735",
+        "image_ids": [
+          "ISIC_0030000"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2910,
+        "lesion_id": "HAM_0004537",
+        "image_ids": [
+          "ISIC_0026361"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1716,
+        "lesion_id": "HAM_0002668",
+        "image_ids": [
+          "ISIC_0027224",
+          "ISIC_0026784"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 2187,
+        "lesion_id": "HAM_0003407",
+        "image_ids": [
+          "ISIC_0026971"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 584,
+        "lesion_id": "HAM_0000903",
+        "image_ids": [
+          "ISIC_0024702"
+        ]
+      },
+      {
+        "round": 7,
+        "client_id": 1401,
+        "lesion_id": "HAM_0002173",
+        "image_ids": [
+          "ISIC_0030157"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4375,
+        "lesion_id": "HAM_0006873",
+        "image_ids": [
+          "ISIC_0033637",
+          "ISIC_0033566"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2005,
+        "lesion_id": "HAM_0003120",
+        "image_ids": [
+          "ISIC_0028593",
+          "ISIC_0029243"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1338,
+        "lesion_id": "HAM_0002074",
+        "image_ids": [
+          "ISIC_0032575",
+          "ISIC_0032793"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3786,
+        "lesion_id": "HAM_0005942",
+        "image_ids": [
+          "ISIC_0032679",
+          "ISIC_0032529",
+          "ISIC_0033119"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 3108,
+        "lesion_id": "HAM_0004854",
+        "image_ids": [
+          "ISIC_0033777",
+          "ISIC_0033078",
+          "ISIC_0034055"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2211,
+        "lesion_id": "HAM_0003444",
+        "image_ids": [
+          "ISIC_0030249",
+          "ISIC_0028687",
+          "ISIC_0027120"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 4562,
+        "lesion_id": "HAM_0007172",
+        "image_ids": [
+          "ISIC_0034130"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 1799,
+        "lesion_id": "HAM_0002800",
+        "image_ids": [
+          "ISIC_0027089",
+          "ISIC_0026239"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 2656,
+        "lesion_id": "HAM_0004144",
+        "image_ids": [
+          "ISIC_0027980"
+        ]
+      },
+      {
+        "round": 8,
+        "client_id": 458,
+        "lesion_id": "HAM_0000708",
+        "image_ids": [
+          "ISIC_0024499"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1876,
+        "lesion_id": "HAM_0002917",
+        "image_ids": [
+          "ISIC_0032506"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 262,
+        "lesion_id": "HAM_0000404",
+        "image_ids": [
+          "ISIC_0031241"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2584,
+        "lesion_id": "HAM_0004023",
+        "image_ids": [
+          "ISIC_0029766"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 3286,
+        "lesion_id": "HAM_0005143",
+        "image_ids": [
+          "ISIC_0030303"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2193,
+        "lesion_id": "HAM_0003416",
+        "image_ids": [
+          "ISIC_0030379"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 542,
+        "lesion_id": "HAM_0000838",
+        "image_ids": [
+          "ISIC_0027029"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1728,
+        "lesion_id": "HAM_0002685",
+        "image_ids": [
+          "ISIC_0030593"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 4646,
+        "lesion_id": "HAM_0007308",
+        "image_ids": [
+          "ISIC_0026848"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 2577,
+        "lesion_id": "HAM_0004014",
+        "image_ids": [
+          "ISIC_0029809"
+        ]
+      },
+      {
+        "round": 9,
+        "client_id": 1741,
+        "lesion_id": "HAM_0002705",
+        "image_ids": [
+          "ISIC_0025089",
+          "ISIC_0027178"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4089,
+        "lesion_id": "HAM_0006425",
+        "image_ids": [
+          "ISIC_0028530"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3241,
+        "lesion_id": "HAM_0005065",
+        "image_ids": [
+          "ISIC_0031256"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 3758,
+        "lesion_id": "HAM_0005896",
+        "image_ids": [
+          "ISIC_0027735",
+          "ISIC_0024814"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1170,
+        "lesion_id": "HAM_0001811",
+        "image_ids": [
+          "ISIC_0028069",
+          "ISIC_0028579"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2169,
+        "lesion_id": "HAM_0003376",
+        "image_ids": [
+          "ISIC_0025394"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 1143,
+        "lesion_id": "HAM_0001770",
+        "image_ids": [
+          "ISIC_0025974"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2020,
+        "lesion_id": "HAM_0003144",
+        "image_ids": [
+          "ISIC_0032135"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4598,
+        "lesion_id": "HAM_0007231",
+        "image_ids": [
+          "ISIC_0029114"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 4415,
+        "lesion_id": "HAM_0006936",
+        "image_ids": [
+          "ISIC_0031829",
+          "ISIC_0027729"
+        ]
+      },
+      {
+        "round": 10,
+        "client_id": 2152,
+        "lesion_id": "HAM_0003349",
+        "image_ids": [
+          "ISIC_0028917"
+        ]
+      }
+    ]
+  }
+}
