@@ -24,7 +24,7 @@ SCENARIOS = ["initial_seed_only", "federated", "centralized_same_samples_as_fede
              "centralized_all_training_data"]
 METRICS = ["balanced_accuracy", "macro_f1", "sensitivity", "specificity", "precision",
            "f1", "auc_roc", "pr_auc"]
-EXTRACTOR_NAMES = {"handcrafted": "ABCD + GLCM", "deep": "Deep", "fusion": "Fusión"}
+EXTRACTOR_NAMES = {"handcrafted": "ABCD + GLCM", "fusion": "Fusión"}
 
 
 def sha(path: Path) -> str:
@@ -152,7 +152,7 @@ def main() -> None:
                 vals = [series[(series.classifier == classifier) & (series.extractor == e)].value.mean() for e in order]
                 x = [k + (i - .5) * .16 + (j - 1) * .045 for k in range(3)]
                 ax.plot(x, vals, marker="o", label=f"{classifier} · {preprocessing}")
-        ax.set_xticks(range(3), ["ABCD + GLCM", "Deep", "Fusión"])
+        ax.set_xticks(range(3), ["ABCD + GLCM", "ResNet18 / DenseNet201", "Fusión"])
         ax.set_ylim(0, 1); ax.set_ylabel(metric); ax.set_title(f"{metric}: extractor × classifier × preprocessing")
         ax.grid(axis="y", alpha=.25); ax.legend(ncol=2, fontsize=8); fig.tight_layout()
         fig.savefig(DEST / f"{metric}.png", dpi=160); plt.close(fig)
@@ -166,7 +166,9 @@ def main() -> None:
             frame = pd.read_csv(hist)
             for extractor, group in frame.groupby("extractor"):
                 if metric in group:
-                    ax.plot(group["round"], group[metric], marker="o", label=f"{backbone}/{preprocessing}/{extractor}")
+                    extractor_label = EXTRACTOR_NAMES.get(extractor, "representación profunda")
+                    ax.plot(group["round"], group[metric], marker="o",
+                            label=f"{backbone.upper()} · {preprocessing} · {extractor_label}")
         ax.set_xlabel("Ronda federada"); ax.set_ylabel(metric.removeprefix("validation_")); ax.set_xticks(range(1, 11)); ax.grid(alpha=.25)
         ax.legend(fontsize=7, ncol=2)
     fig.suptitle("Evolución en validación por ronda (logistic SGD)"); fig.tight_layout()
@@ -177,8 +179,10 @@ def main() -> None:
     cost.to_csv(DEST / "compute_cost.csv", index=False)
     fig, ax = plt.subplots(figsize=(10, 5))
     s = cost[cost.classifier == "logistic_sgd"].drop_duplicates(["backbone", "preprocessing"])
-    ax.bar([f"{r.backbone}\n{r.preprocessing}" for r in s.itertuples()],
-           s.extraction_seconds.fillna(0), color=["#4378bf", "#e28e2c"] * 4)
+    bars = ax.bar([f"{r.backbone.upper()}\n{r.preprocessing}" for r in s.itertuples()],
+                  s.extraction_seconds.fillna(0), color=["#17365D", "#20A486"] * 4)
+    ax.bar_label(bars, labels=[f"{bar.get_height():.3f}" for bar in bars], padding=3, fontsize=8)
+    ax.tick_params(axis="x", labelrotation=0)
     ax.set_ylabel("segundos de extracción del backbone (MPS)"); ax.set_title("Coste de extracción registrada en la caché")
     fig.tight_layout(); fig.savefig(DEST / "extraction_cost.png", dpi=160); plt.close(fig)
     print(f"Empaquetadas {len(RUNS)} corridas; {len(data)} filas métricas; partición y CSV de asignaciones verificados.")

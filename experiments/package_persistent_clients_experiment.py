@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from federated_skin.config.paths import ARTIFACTS_DIR  # noqa: E402
+from plot_style import EXTRACTOR_NAMES, EXTRACTOR_ORDER, scenario_bar_chart  # noqa: E402
 
 SOURCE = ARTIFACTS_DIR / "persistent_clients_experiment"
 DEST = ROOT / "docs/results/persistent_clients_experiment"
@@ -106,27 +107,20 @@ def main() -> None:
     per_lesion["participation_rounds"] = per_lesion.client_id.map(round_counts).fillna(0).astype(int)
     per_lesion.to_csv(DEST / "client_population_offline.csv", index=False)
 
-    # Test metrics by scenario and representation.
+    # Render the saved metrics CSV with shared scenario ordering and palette.
+    saved_metrics = pd.read_csv(DEST / "metrics.csv")
     for metric, filename, title in (("balanced_accuracy", "balanced_accuracy.png", "Balanced accuracy en test"),
                                     ("auc_roc", "roc_auc.png", "ROC-AUC en test"),
                                     ("macro_f1", "macro_f1.png", "Macro-F1 en test")):
-        values = table.pivot(index="extractor", columns="scenario", values=metric).reindex(
-            ["handcrafted", "deep", "fusion"]
-        )
-        ax = values.plot(kind="bar", figsize=(10, 5), ylim=(0, 1))
-        ax.set_ylabel(metric)
-        ax.set_xlabel("Representación")
-        ax.set_title(title)
-        ax.grid(axis="y", alpha=0.25)
-        ax.legend(title="Escenario", fontsize=8)
-        plt.tight_layout()
-        plt.savefig(DEST / filename, dpi=160)
-        plt.close()
+        scenario_bar_chart(saved_metrics, category="extractor", scenario="scenario", value=metric,
+                           category_order=EXTRACTOR_ORDER, category_labels=EXTRACTOR_NAMES,
+                           ylabel=metric.replace("_", " "), title=title, output=DEST / filename)
 
     history = pd.read_csv(history_path)
     fig, ax = plt.subplots(figsize=(9, 5))
     for extractor, group in history.groupby("extractor"):
-        ax.plot(group["round"], group["validation_balanced_accuracy"], marker="o", label=extractor)
+        ax.plot(group["round"], group["validation_balanced_accuracy"], marker="o",
+                label=EXTRACTOR_NAMES.get(extractor, extractor))
     ax.set_xticks(range(1, 11))
     ax.set_xlabel("Ronda federada")
     ax.set_ylabel("Balanced accuracy de validación")

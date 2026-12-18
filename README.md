@@ -85,8 +85,17 @@ nodos persistentes no consulta las etiquetas. Detalles en la
 ## 4. Resultados experimentales
 
 El experimento actual de clientes persistentes evalúa en el test fijo de 1.986
-imágenes, con umbral 0,5. El gráfico resume la balanced accuracy por
-representación y escenario:
+imágenes, con umbral 0,5. Los cuatro escenarios aíslan preguntas distintas:
+
+| Escenario | Datos de entrenamiento | Qué permite evaluar |
+|---|---:|---|
+| Hospital inicial | 486 imágenes | Línea base hospitalaria antes de recibir actualizaciones edge. |
+| Federado | 486 iniciales + 138 imágenes adicionales distintas; 10 rondas y 10 clientes por ronda | Frente al hospital inicial, mide el cambio tras las actualizaciones locales agregadas, manteniendo el test fijo. Las 138 imágenes son la unión única; cada cliente usa todas las imágenes de su lesión y puede repetir entre rondas. |
+| Centralizado equivalente | 624 imágenes (486 + las mismas 138) | Frente al federado, mantiene idénticas muestras y compara el procedimiento de entrenamiento federado con el centralizado; no atribuye diferencias a tener más datos. |
+| Centralizado completo | 6.953 imágenes | Referencia con todo el conjunto de entrenamiento; muestra el efecto de disponer de más datos, por lo que no es una comparación de igual presupuesto con el federado. |
+
+El siguiente gráfico compara balanced accuracy por representación y escenario;
+las figuras equivalentes de ROC-AUC y Macro-F1 usan el mismo orden y paleta:
 
 ![Balanced accuracy de test por representación y escenario en el experimento con clientes persistentes](docs/results/persistent_clients_experiment/balanced_accuracy.png)
 
@@ -102,6 +111,8 @@ estimación de comunicación están en el
 [informe del experimento persistente](docs/results/persistent_clients_experiment/README.md).
 También se conservan el [experimento de referencia](docs/results/reference_experiment/README.md)
 y la [comparación de backbones y clasificadores](docs/results/configurable_backbones_classifiers.md).
+Las figuras comparativas se regeneran desde sus CSV, sin entrenar ni extraer
+características, mediante `python experiments/regenerate_scenario_figures.py`.
 
 ## 5. Estado del desarrollo y hoja de ruta
 

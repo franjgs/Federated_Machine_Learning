@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "experiments"))
+from plot_style import EXTRACTOR_NAMES, EXTRACTOR_ORDER, scenario_bar_chart  # noqa: E402
 
 OUTPUT = Path(__file__).resolve().parent
 SCENARIO_NAMES = {
@@ -57,6 +62,18 @@ def main() -> None:
                 }
             )
     pd.DataFrame(rows).to_csv(OUTPUT / "metrics.csv", index=False, float_format="%.6f")
+
+    # Scenario comparisons are rendered from the packaged CSV for consistency.
+    saved_metrics = pd.read_csv(OUTPUT / "metrics.csv")
+    for metric, filename, title in (
+        ("balanced_accuracy", "balanced_accuracy.png", "Balanced accuracy en test"),
+        ("roc_auc", "roc_auc.png", "ROC-AUC en test"),
+    ):
+        scenario_bar_chart(
+            saved_metrics, category="extractor", scenario="scenario", value=metric,
+            category_order=EXTRACTOR_ORDER, category_labels=EXTRACTOR_NAMES,
+            ylabel=metric.replace("_", " "), title=title, output=OUTPUT / filename,
+        )
 
     figure, axis = plt.subplots(figsize=(8, 5))
     for extractor, frame in history.groupby("extractor", sort=False):
