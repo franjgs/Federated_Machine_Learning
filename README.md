@@ -1,108 +1,173 @@
-# Aprendizaje federado y Edge Computing aplicado a la clasificación de lesiones cutáneas
+# Aprendizaje federado y Edge Computing para lesiones cutáneas
 
-La aportación del proyecto es diseñar, implementar y evaluar un protocolo hospital-edge de aprendizaje federado en el que las actualizaciones locales realimentan el clasificador a partir de etiquetas confirmadas por profesionales sanitarios. El modelo hospitalario y los datos de los usuarios están sujetos a requisitos de privacidad. **HAM10000 es el caso de estudio experimental**; la plataforma actual es una simulación, no un sistema clínico validado.
+Protocolo hospital-edge para clasificación asistida de lesiones cutáneas,
+con aprendizaje federado y **doble privacidad** como objetivos de diseño. Un
+dermatólogo independiente confirma las etiquetas clínicas y sus confirmaciones
+realimentan las actualizaciones locales. La implementación actual es un banco
+de pruebas experimental offline sobre HAM10000, no un sistema clínico ni un
+despliegue distribuido.
 
-## Acceso rápido
+[Metodología](docs/methodology/README.md) ·
+[Resultados](docs/results/README.md) ·
+[Hoja de ruta](docs/roadmap.md) ·
+[Referencias](docs/references/README.md)
 
-- [Referencias fundamentales](docs/references/README.md#referencias-fundamentales): marco introductorio y las tres representaciones.
-- [Experimento de referencia reproducible](docs/results/reference_experiment/README.md): configuración, métricas y límites de una ejecución.
-- [Comparación configurable de backbones y clasificadores](docs/results/configurable_backbones_classifiers.md): adaptación binaria del protocolo híbrido de Sonune et al.
-- [Clientes edge persistentes](docs/methodology/persistent_edge_clients.md): simulación reproducible de un nodo por lesión y evaluación hospital-edge.
-- [Hoja de ruta del desarrollo](docs/roadmap.md): estado y siguientes líneas de trabajo.
+## 1. Motivación y objetivos
 
-## 1. Objetivos del proyecto
+Los datos biomédicos son sensibles y suelen generarse en distintos centros y
+dispositivos. Centralizar todas las imágenes para entrenar un modelo puede ser
+difícil, por lo que este proyecto estudia una alternativa: entrenar un modelo
+inicial en el hospital y simular actualizaciones locales desde nodos edge.
 
-- Diseñar, implementar y evaluar un protocolo hospital-edge de clasificación de lesiones cutáneas con aprendizaje federado.
-- Mejorar progresivamente el clasificador hospitalario con actualizaciones locales realimentadas por etiquetas confirmadas por profesionales.
-- Investigar la protección del modelo hospitalario y de las imágenes, características y etiquetas privadas de los usuarios.
-- Mantener una plataforma reproducible para comparar representaciones y estrategias de entrenamiento.
+El protocolo sitúa al hospital como coordinador del modelo global y al edge
+como lugar de conservación de imágenes y datos del paciente. Un dermatólogo
+independiente revisa la clasificación preliminar y confirma la etiqueta que
+puede alimentar el aprendizaje local. El código disponible es la base
+experimental para estudiar este protocolo; todavía no implementa dicho flujo
+clínico ni la comunicación entre nodos.
 
-## 2. Arquitectura del sistema
+## 2. Arquitectura del sistema y doble privacidad
 
-![Arquitectura objetivo del sistema hospital-edge](docs/figures/system_architecture.png)
+![Arquitectura conceptual hospital-edge: simulación disponible; comunicación y privacidad pendientes](docs/figures/system_architecture.png)
 
-La figura muestra la arquitectura objetivo: mantener imágenes, características y etiquetas confirmadas en el edge, y devolver actualizaciones protegidas. La implementación actual solo simula clientes y agregación en un proceso Python; aún no implementa nodos aislados, transporte hospital-edge, agregación segura ni garantías formales de privacidad. Los [requisitos pendientes](docs/methodology/federated_architecture.md) incluyen proteger los datos del hospital y su modelo frente a los nodos edge.
+El protocolo separa el nodo hospitalario —que prepara el modelo global y
+agrega actualizaciones— de los nodos edge, que conservan las imágenes,
+características y etiquetas del paciente. Un dermatólogo independiente
+confirma la etiqueta clínica antes de que pueda usarse en una actualización
+local. El diagrama representa este protocolo objetivo; el código actual solo
+simula clientes y agregación en un proceso Python. La confirmación clínica y
+la independencia del dermatólogo no están implementadas.
+
+La investigación plantea dos direcciones de privacidad: proteger los datos y
+las actualizaciones de los pacientes frente al hospital, y proteger el modelo
+y los datos propios del hospital frente a los nodos edge. **Actualmente no
+están implementados** nodos aislados, comunicación distribuida, agregación
+segura ni garantías formales de privacidad. El ruido gaussiano disponible en
+módulos heredados tampoco se usa como protección en los experimentos de
+referencia. La leyenda «actualizaciones protegidas» de la infografía describe
+el objetivo, no una capacidad implementada; tampoco identifica al dermatólogo
+como independiente. Consulta los [requisitos y límites de privacidad](docs/methodology/federated_architecture.md).
+
+La arquitectura modular desacopla datos, extracción de características,
+clasificación, simulación y reporting. Las características se guardan en
+cachés, lo que permite comparar escenarios sin repetir el procesamiento de
+imagen y facilita sustituir extractores o estrategias de entrenamiento.
 
 ## 3. Metodología de Machine Learning
 
-El diseño separa la representación de la imagen del clasificador y de la infraestructura federada. El protocolo binario usa ABCD + GLCM, un backbone CNN preentrenado y la fusión de ambas representaciones:
+El protocolo de referencia agrupa `nv`, `bkl`, `vasc` y `df` en la clase 0;
+`mel`, `bcc` y `akiec` forman la clase 1. Es una definición experimental, no
+una categoría clínica homogénea. Usa particiones versionadas agrupadas por
+`lesion_id` y mantiene el test separado (9.928 imágenes en total: 486 seed,
+6.467 pool, 989 validación y 1.986 test).
+El pipeline permite cuatro representaciones/configuraciones:
 
-| Extractor | Características | Parámetros de regresión logística binaria |
+| Representación | Dimensión actual | Descripción |
+|---|---:|---|
+| ABCD + GLCM | 11 | Descriptores visuales y de textura |
+| ResNet18 | 512 | Activaciones de una CNN preentrenada y congelada |
+| DenseNet201 | 1.920 | Activaciones de una CNN preentrenada y congelada |
+| Fusión | 523 (ResNet18) / 1.931 (DenseNet201) | Concatenación de ABCD + GLCM y características profundas |
+
+El clasificador federado de referencia es regresión logística incremental
+SGD. Se comparan cuatro escenarios: hospital inicial, federado, centralizado
+con las mismas muestras únicas vistas por clientes y centralizado con todo
+el entrenamiento. También existen comparaciones centralizadas con L-BFGS y
+SVM RBF.
+
+El simulador ofrece clientes temporales para conservar el protocolo histórico
+y clientes edge persistentes. En el modo persistente, un `lesion_id` representa
+un nodo con identidad estable; como HAM10000 no identifica inequívocamente
+pacientes, el experimento **simula un paciente por lesión**. La selección de
+nodos persistentes no consulta las etiquetas. Detalles en la
+[metodología de clientes persistentes](docs/methodology/persistent_edge_clients.md).
+
+## 4. Resultados experimentales
+
+El experimento actual de clientes persistentes evalúa en el test fijo de 1.986
+imágenes, con umbral 0,5. El gráfico resume la balanced accuracy por
+representación y escenario:
+
+![Balanced accuracy de test por representación y escenario en el experimento con clientes persistentes](docs/results/persistent_clients_experiment/balanced_accuracy.png)
+
+| Representación | Balanced accuracy federada | ROC-AUC federada |
 |---|---:|---:|
-| ABCD + GLCM | 11 | 12 |
-| ResNet18 (predeterminado) | 512 | 513 |
-| DenseNet201 | 1920 | 1921 |
-| Fusion | 11 + dimensión CNN | 12 + dimensión CNN |
+| ABCD + GLCM | 0,575 | 0,589 |
+| ResNet18 | 0,669 | 0,829 |
+| Fusión | 0,682 | 0,838 |
 
-El número de parámetros incluye los coeficientes y el término independiente del clasificador binario. El extractor permanece fijo; únicamente se entrena y federa el clasificador. Las dimensiones de deep y fusion se derivan de las características efectivamente generadas.
+Son resultados de una partición fija, no estimaciones de variabilidad ni
+rendimiento clínico. Las tablas completas, curvas, calendario reproducible y
+estimación de comunicación están en el
+[informe del experimento persistente](docs/results/persistent_clients_experiment/README.md).
+También se conservan el [experimento de referencia](docs/results/reference_experiment/README.md)
+y la [comparación de backbones y clasificadores](docs/results/configurable_backbones_classifiers.md).
 
-Las particiones experimentales se agrupan por `lesion_id`. El clasificador `logistic_sgd` mantiene los cuatro escenarios federados; `logistic_lbfgs` y `svm_rbf`, con parámetros iniciales de Sonune et al. (2026), se comparan solo en escenarios centralizados. No se simula su federación con el agregador lineal. La [guía de ejecución](docs/methodology/configurable_backbones_classifiers.md) detalla parámetros, cachés y comandos.
+## 5. Estado del desarrollo y hoja de ruta
 
-## 4. Estado actual de la implementación
+![Hoja de ruta conceptual: plataforma disponible, investigación y desarrollo pendientes y extensiones opcionales](docs/figures/development_roadmap.png)
 
-**Disponible:** extractores modulares handcrafted, deep y fusion; clasificador lineal incremental; simuladores de clientes temporales y persistentes; agregación ponderada por número de muestras; particiones agrupadas por lesión; y runner de comparación.
+La infografía aún indica tres extractores y no recoge los clientes persistentes.
+La tabla siguiente refleja el estado actual; ambas láminas son resúmenes
+conceptuales, no inventarios exhaustivos.
 
-**Pendiente de investigación y desarrollo:** evaluar y seleccionar clasificadores; evaluar el aprendizaje federado; investigar protecciones para el modelo y los datos privados; y evolucionar hacia procesos y nodos hospital-edge distribuidos.
+| Implementado | Pendiente de investigación y desarrollo |
+|---|---|
+| HAM10000, particiones agrupadas por lesión y cachés trazables | Validación en otras cohortes y variabilidad entre semillas |
+| Extractores ABCD + GLCM, ResNet18, DenseNet201 y fusión con ambos backbones | Evaluación federada más amplia y selección de modelos |
+| Regresión logística binaria y escenarios centralizados de referencia | Procesos, transporte y nodos hospital-edge realmente distribuidos |
+| Simulación de clientes temporales y persistentes en un proceso | Protección del modelo hospitalario y de los datos de pacientes |
+| Particiones, cachés, métricas y calendarios reproducibles | Flujo clínico de confirmación por dermatólogo independiente |
+| Pruebas y artefactos experimentales versionados | Evaluación de TEE, cifrado homomórfico, agregación criptográfica segura y privacidad diferencial |
 
-El [experimento de referencia reproducible](docs/results/reference_experiment/README.md) ofrece una ejecución corregida y acotada para verificar la plataforma. Los resultados anteriores se conservan como históricos: están afectados por el error de asignación seed/pool y por una caché handcrafted sin procedencia detallada; véase el [informe histórico](docs/results/binary_logistic_comparison.md).
+La privacidad y el despliegue hospital-edge son objetivos de investigación,
+no capacidades disponibles. La [hoja de ruta detallada](docs/roadmap.md)
+describe las líneas de trabajo y sus límites.
 
-## 5. Primeros pasos
+## 6. Documentación, instalación y referencias
 
-Desde la raíz del repositorio:
+### Instalación y pruebas
+
+Se requiere Python y el entorno Conda del proyecto. HAM10000 debe estar en
+`data/raw/ham10000/`, con `HAM10000_metadata.csv` e imágenes en `dataset/`.
+Los datos, cachés y artefactos no se incluyen en el repositorio.
 
 ```bash
 conda env create -f environment.yml
 conda run -n federated-skin-lesion python -m pytest -q
 ```
 
-Si el entorno Conda ya existe, omite su creación. HAM10000 debe colocarse localmente en `data/raw/ham10000/`, con `HAM10000_metadata.csv` e imágenes dentro de `dataset/`. Los datos, cachés y artefactos generados no se versionan. El runner completo puede extraer características si no encuentra cachés compatibles; revisa antes el [protocolo experimental](docs/methodology/experimental_protocol.md).
+Antes de ejecutar un experimento, revisa sus comandos y cachés requeridas en
+su documentación para evitar extracciones innecesarias.
 
-## 6. Hoja de ruta del desarrollo
+### Guías y experimentos
 
-![Hoja de ruta conceptual del desarrollo](docs/figures/development_roadmap.png)
-
-### A. Plataforma disponible
-
-- Extractores modulares ABCD + GLCM, ResNet18 y fusion.
-- Regresión logística binaria como clasificador inicial de referencia.
-- Simulación federada de clientes y agregación en un proceso.
-- Protocolo experimental con particiones agrupadas por lesión.
-
-### B. Líneas fundamentales de investigación y desarrollo
-
-- Evaluación y selección de clasificadores.
-- Evaluación del aprendizaje federado y sus escenarios.
-- Protección del modelo hospitalario y de los datos privados de los usuarios.
-- Evolución de la simulación hacia una arquitectura distribuida hospital-edge.
-
-### C. Extensiones opcionales
-
-- Clasificación multiclase de las etiquetas HAM10000.
-- Otros extractores de características.
-- CNN end-to-end.
-- Estrategias avanzadas de agregación.
-
-La [hoja de ruta detallada](docs/roadmap.md) y los documentos técnicos describen alcance, requisitos y problemas abiertos.
-
-## 7. Referencias y documentación complementaria
+- [Clientes edge persistentes: diseño y reproducción](docs/methodology/persistent_edge_clients.md)
+- [Resultados con clientes persistentes](docs/results/persistent_clients_experiment/README.md)
+- [Experimento de referencia reproducible](docs/results/reference_experiment/README.md)
+- [Backbones y clasificadores configurables](docs/results/configurable_backbones_classifiers.md)
+- [Protocolo experimental y particiones](docs/methodology/experimental_protocol.md)
+- [Extractores y cachés](docs/methodology/feature_extractors.md)
+- [Métodos y clasificadores](docs/methodology/classification_methods.md)
+- [Arquitectura federada y privacidad](docs/methodology/federated_architecture.md)
 
 ### Referencias fundamentales
 
-- **Introducción general:** Adegun y Viriri (2021), *[Deep learning techniques for skin lesion analysis and melanoma cancer detection: a survey of state-of-the-art](https://doi.org/10.1007/s10462-020-09865-y)*. Orienta sobre las familias de métodos; la bibliografía anotada señala las secciones recomendadas y el acceso de la Biblioteca UC3M.
-- **Handcrafted:** Khreis et al. (2026), preprint, *[A Machine Vision Approach to Preliminary Skin Lesion Assessments](https://arxiv.org/abs/2601.15539)*. Características manuales inspiradas en ABCD.
-- **Deep feature extraction:** Usama et al. (2022), *[Multi-Class Skin Lesions Classification Using Deep Features](https://doi.org/10.3390/s22218311)*. Extracción de activaciones CNN y clasificación posterior.
-- **Feature fusion:** Almaraz-Damian et al. (2020), *[Melanoma and Nevus Skin Lesion Classification Using Handcraft and Deep Learning Feature Fusion via Mutual Information Measures](https://doi.org/10.3390/e22040484)*. Fusión de descriptores manuales y profundos; el artículo usa selección por información mutua, mientras que aquí se concatenan los vectores.
-- **Comparación de clasificadores:** Sonune et al. (2026), *[Interpretable Skin Cancer Identification Using a Hybrid Deep Learning and XAI Framework on HAM10000](https://doi.org/10.3390/bioengineering13060677)*. Su Tabla 2 ofrece puntos de partida para una comparación centralizada; el estudio es multiclase (siete clases) y SVM RBF no es agregable directamente por el mecanismo federado actual.
+- **Visión general:** Adegun y Viriri (2021), [survey de análisis de lesiones cutáneas](https://doi.org/10.1007/s10462-020-09865-y).
+- **Características handcrafted:** Khreis et al. (2026), [A Machine Vision Approach to Preliminary Skin Lesion Assessments](https://arxiv.org/abs/2601.15539).
+- **Características profundas:** Usama et al. (2022), [Multi-Class Skin Lesions Classification Using Deep Features](https://doi.org/10.3390/s22218311).
+- **Fusión de características:** Almaraz-Damian et al. (2020), [Handcraft and Deep Learning Feature Fusion](https://doi.org/10.3390/e22040484).
+- **Clasificadores:** Sonune et al. (2026), [Hybrid Deep Learning and XAI Framework on HAM10000](https://doi.org/10.3390/bioengineering13060677). Su estudio es multiclase y sus resultados no son directamente comparables con el protocolo binario del proyecto.
 
-Las demás referencias y las notas de lectura están en [bibliografía complementaria](docs/references/README.md#bibliografía-complementaria) y [BibTeX](docs/references/references.bib).
+La bibliografía anotada y el resto de referencias están en
+[`docs/references/`](docs/references/README.md).
 
-### Documentación técnica
+### Privacidad y seguridad
 
-- [Métodos de clasificación](docs/methodology/classification_methods.md)
-- [Extractores y cachés](docs/methodology/feature_extractors.md)
-- [Clasificadores e hiperparámetros](docs/methodology/classifier_selection.md)
-- [Backbones y clasificadores configurables](docs/methodology/configurable_backbones_classifiers.md)
-- [Configuración del experimento de referencia](docs/methodology/experiment_configuration.md)
-- [Protocolo experimental](docs/methodology/experimental_protocol.md)
-- [Arquitectura federada y privacidad](docs/methodology/federated_architecture.md)
-- [Resultados históricos y preliminares](docs/results/README.md)
+- **Agregación segura:** Bonawitz et al. (2017), [protocolo práctico para aprendizaje federado](https://doi.org/10.1145/3133956.3133982); oculta aportaciones individuales bajo supuestos definidos, pero no sustituye privacidad diferencial.
+- **Panorama de aprendizaje federado:** Kairouz et al. (2021), [avances y problemas abiertos](https://doi.org/10.1561/2200000083), incluidas las dimensiones de privacidad y seguridad.
+- **Privacidad diferencial:** Tramèr y Boneh (2021), [aprendizaje privado, características y cantidad de datos](https://openreview.net/forum?id=YTWGvpFOQD); analiza el coste de utilidad y no implementa un protocolo federado.
+- **Cómputo multipartito seguro:** Mohassel y Zhang (2017), [SecureML](https://doi.org/10.1109/SP.2017.12), con protocolos MPC en un modelo de dos servidores no coludidos.
+
+Estas referencias fundamentan líneas futuras; ninguna de estas protecciones se
+presenta como implementada en la plataforma.

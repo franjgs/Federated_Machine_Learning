@@ -209,6 +209,43 @@ under local data scarcity and class imbalance*.
   global enviado a clientes.
 - **Artículo:** [ACM, DOI](https://doi.org/10.1145/3133956.3133982).
 
+#### Kairouz et al. (2021): mapa de avances y problemas abiertos
+
+*Advances and Open Problems in Federated Learning*.
+
+- **Consultar:** los capítulos sobre eficiencia, heterogeneidad, privacidad,
+  seguridad, equidad y problemas abiertos.
+- **Utilidad:** sitúa secure aggregation y privacidad diferencial dentro de
+  las distintas capas del aprendizaje federado y distingue sus objetivos.
+- **Límites:** es una revisión amplia, no una garantía de privacidad ni un
+  protocolo listo para desplegar.
+- **Artículo:** [Foundations and Trends in Machine Learning, DOI](https://doi.org/10.1561/2200000083) · [arXiv](https://arxiv.org/abs/1912.04977).
+
+#### Tramèr y Boneh (2021): utilidad de aprendizaje con privacidad diferencial
+
+*Differentially Private Learning Needs Better Features (or Much More Data)*.
+
+- **Consultar:** comparación de clasificadores lineales sobre características
+  diseñadas y modelos profundos bajo presupuestos de privacidad diferencial.
+- **Utilidad:** evidencia el coste de utilidad y el papel de las
+  representaciones/preentrenamiento cuando se exige una garantía diferencial.
+- **Límites:** no es un protocolo federado ni sus resultados miden directamente
+  la utilidad de las representaciones HAM10000 de este repositorio.
+- **Artículo:** [ICLR 2021, OpenReview](https://openreview.net/forum?id=YTWGvpFOQD) · [arXiv](https://arxiv.org/abs/2011.11660).
+
+#### Mohassel y Zhang (2017): SecureML y cómputo multipartito
+
+*SecureML: A System for Scalable Privacy-Preserving Machine Learning*.
+
+- **Consultar:** protocolos de cómputo multipartito para regresión lineal y
+  logística y redes neuronales, junto con el modelo de dos servidores.
+- **Utilidad:** referencia de cómo computar sobre datos compartidos sin
+  entregar los datos en claro a una sola parte.
+- **Límites:** requiere dos servidores no coludidos y un modelo de amenaza
+  distinto del simulador hospital-edge actual; no es una propiedad automática
+  de federar.
+- **Artículo:** [IEEE Symposium on Security and Privacy, DOI](https://doi.org/10.1109/SP.2017.12) · [PDF](https://web.eecs.umich.edu/~mosharaf/Readings/SecureML.pdf).
+
 Para cada artículo, separar los valores que el propio trabajo informa de los
 defaults de software, y anotar qué diferencias de dataset y protocolo impiden
 una comparación directa con los resultados de esta plataforma.
