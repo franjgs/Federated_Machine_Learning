@@ -63,25 +63,43 @@ class HandcraftedExtractor(FeatureExtractor):
         return result
 
 
-class ResNet18Extractor(FeatureExtractor):
-    """Frozen ResNet18 ImageNet trunk; actual embedding width comes from the model."""
+class TorchvisionCNNExtractor(FeatureExtractor):
+    """Frozen Torchvision ImageNet backbone with selectable preprocessing."""
 
     name = "deep"
     version = "torchvision-resnet18-v1"
 
-    def __init__(self, weights: str = "DEFAULT", device: str | None = None) -> None:
+    _ARCHITECTURES = {
+        "resnet18": ("ResNet18_Weights", "resnet18", 512),
+        "densenet201": ("DenseNet201_Weights", "densenet201", 1920),
+    }
+
+    def __init__(self, backbone: str = "resnet18", weights: str = "DEFAULT",
+                 preprocessing: str = "torchvision", device: str | None = None) -> None:
         try:
             import torch
             from PIL import Image
-            from torchvision.models import ResNet18_Weights, resnet18
+            import torchvision.models as tv_models
+            from torchvision import transforms
         except ImportError as exc:  # pragma: no cover - optional runtime dependency
             raise ImportError("El extractor deep requiere torch, torchvision y Pillow.") from exc
 
         self._torch = torch
         self._Image = Image
-        weights_obj = ResNet18_Weights.DEFAULT if weights == "DEFAULT" else ResNet18_Weights[weights]
+        if backbone not in self._ARCHITECTURES:
+            raise ValueError(f"Backbone no soportado: {backbone}")
+        if preprocessing not in {"torchvision", "sonune"}:
+            raise ValueError(f"Preprocesamiento no soportado: {preprocessing}")
+        weights_name, model_name, expected_dimension = self._ARCHITECTURES[backbone]
+        weights_enum = getattr(tv_models, weights_name)
+        weights_obj = weights_enum.DEFAULT if weights == "DEFAULT" else weights_enum[weights]
         self._weights_id = weights_obj.name
-        self._transform = weights_obj.transforms()
+        self.backbone = backbone
+        self.preprocessing = preprocessing
+        self._transform = (weights_obj.transforms() if preprocessing == "torchvision" else transforms.Compose([
+            transforms.Resize((224, 224)), transforms.ToTensor(),
+            transforms.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
+        ]))
         if device is None:
             if torch.cuda.is_available():
                 device = "cuda"
@@ -90,26 +108,66 @@ class ResNet18Extractor(FeatureExtractor):
             else:
                 device = "cpu"
         self._device = torch.device(device)
-        self._model = resnet18(weights=weights_obj)
-        self._dimension = int(self._model.fc.in_features)
-        self._model.fc = torch.nn.Identity()
+        self._model = getattr(tv_models, model_name)(weights=weights_obj)
+        if backbone == "resnet18":
+            self._dimension = int(self._model.fc.in_features)
+            self._model.fc = torch.nn.Identity()
+        else:
+            self._dimension = int(self._model.classifier.in_features)
+            self._model.classifier = torch.nn.Identity()
+        if self._dimension != expected_dimension:
+            raise RuntimeError(f"Dimensión inesperada para {backbone}: {self._dimension}")
         for parameter in self._model.parameters():
             parameter.requires_grad_(False)
         self._model.eval().to(self._device)
 
     @property
     def feature_names(self) -> tuple[str, ...]:
-        return tuple(f"resnet18_{index:04d}" for index in range(self._dimension))
+        return tuple(f"{self.backbone}_{index:04d}" for index in range(self._dimension))
 
     def extract(self, image_path: Path) -> np.ndarray:
-        image = self._Image.open(image_path).convert("RGB")
-        tensor = self._transform(image).unsqueeze(0).to(self._device)
+        return self.extract_batch([image_path])[0]
+
+    def extract_batch(self, image_paths: list[Path]) -> list[np.ndarray]:
+        images = []
+        for path in image_paths:
+            with self._Image.open(path) as image:
+                images.append(image.convert("RGB"))
+        tensor = self._torch.stack([self._transform(image) for image in images]).to(self._device)
         with self._torch.inference_mode():
-            vector = self._model(tensor).squeeze(0).cpu().numpy()
-        return np.asarray(vector, dtype=np.float32)
+            vectors = self._model(tensor).cpu().numpy()
+        return [np.asarray(vector, dtype=np.float32) for vector in vectors]
 
     def metadata(self) -> dict[str, Any]:
         result = super().metadata()
+        result.update({
+            "architecture": self.backbone,
+            "weights": f"torchvision {self._ARCHITECTURES[self.backbone][0]}.{self._weights_id}",
+            "preprocessing_name": self.preprocessing,
+            "preprocessing": str(self._transform),
+        })
+        return result
+
+
+class ResNet18Extractor(TorchvisionCNNExtractor):
+    """Compatibility wrapper retaining the historical ResNet18 cache identity."""
+
+    name = "deep"
+    version = "torchvision-resnet18-v1"
+
+    def __init__(self, weights: str = "DEFAULT", device: str | None = None,
+                 preprocessing: str = "torchvision") -> None:
+        super().__init__("resnet18", weights, preprocessing, device)
+        if preprocessing != "torchvision":
+            self.name = f"deep_resnet18_{preprocessing}"
+            self.version = f"torchvision-resnet18-{preprocessing}-v1"
+
+    def metadata(self) -> dict[str, Any]:
+        # Preserve the exact old native-transform manifest so the established
+        # ResNet18 parquet cache remains reusable without re-extraction.
+        if self.preprocessing != "torchvision":
+            return super().metadata()
+        result = FeatureExtractor.metadata(self)
         result.update({
             "architecture": "ResNet18",
             "weights": f"torchvision ResNet18_Weights.{self._weights_id}",
@@ -118,15 +176,32 @@ class ResNet18Extractor(FeatureExtractor):
         return result
 
 
+class DenseNet201Extractor(TorchvisionCNNExtractor):
+    name = "deep_densenet201"
+    version = "torchvision-densenet201-v1"
+
+    def __init__(self, weights: str = "DEFAULT", device: str | None = None,
+                 preprocessing: str = "torchvision") -> None:
+        super().__init__("densenet201", weights, preprocessing, device)
+        if preprocessing != "torchvision":
+            self.name = f"deep_densenet201_{preprocessing}"
+            self.version = f"torchvision-densenet201-{preprocessing}-v1"
+
+
 class FusionExtractor(FeatureExtractor):
     """Concatenates handcrafted and deep vectors in a stable documented order."""
-
-    name = "fusion"
-    version = "handcrafted-deep-concat-v2-valid-components"
 
     def __init__(self, handcrafted: FeatureExtractor, deep: FeatureExtractor) -> None:
         self.handcrafted = handcrafted
         self.deep = deep
+        backbone = getattr(deep, "backbone", "resnet18")
+        preprocessing = getattr(deep, "preprocessing", "torchvision")
+        native_resnet = backbone == "resnet18" and preprocessing == "torchvision"
+        self.name = ("fusion" if native_resnet else
+                     f"fusion_{backbone}" if preprocessing == "torchvision" else
+                     f"fusion_{backbone}_{preprocessing}")
+        self.version = ("handcrafted-deep-concat-v2-valid-components" if native_resnet else
+                        f"handcrafted-{backbone}-{preprocessing}-concat-v2-valid-components")
 
     @property
     def feature_names(self) -> tuple[str, ...]:
@@ -153,11 +228,15 @@ class FusionExtractor(FeatureExtractor):
         }
 
 
-def build_feature_extractor(name: str, image_size: int = 224) -> FeatureExtractor:
+def build_feature_extractor(name: str, image_size: int = 224, backbone: str = "resnet18",
+                            preprocessing: str = "torchvision") -> FeatureExtractor:
     if name == "handcrafted":
         return HandcraftedExtractor(image_size)
+    if name not in {"deep", "fusion"}:
+        raise ValueError(f"Extractor no soportado: {name}")
+    if backbone not in TorchvisionCNNExtractor._ARCHITECTURES:
+        raise ValueError(f"Backbone no soportado: {backbone}")
+    deep = ResNet18Extractor(preprocessing=preprocessing) if backbone == "resnet18" else DenseNet201Extractor(preprocessing=preprocessing)
     if name == "deep":
-        return ResNet18Extractor()
-    if name == "fusion":
-        return FusionExtractor(HandcraftedExtractor(image_size), ResNet18Extractor())
-    raise ValueError(f"Extractor no soportado: {name}")
+        return deep
+    return FusionExtractor(HandcraftedExtractor(image_size), deep)

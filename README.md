@@ -6,6 +6,7 @@ La aportación del proyecto es diseñar, implementar y evaluar un protocolo hosp
 
 - [Referencias fundamentales](docs/references/README.md#referencias-fundamentales): marco introductorio y las tres representaciones.
 - [Experimento de referencia reproducible](docs/results/reference_experiment/README.md): configuración, métricas y límites de una ejecución.
+- [Comparación configurable de backbones y clasificadores](docs/results/configurable_backbones_classifiers.md): adaptación binaria del protocolo híbrido de Sonune et al.
 - [Hoja de ruta del desarrollo](docs/roadmap.md): estado y siguientes líneas de trabajo.
 
 ## 1. Objetivos del proyecto
@@ -23,17 +24,18 @@ La figura muestra la arquitectura objetivo: mantener imágenes, características
 
 ## 3. Metodología de Machine Learning
 
-El diseño separa la representación de la imagen del clasificador y de la infraestructura federada. La comparación inicial usa regresión logística binaria sobre tres extractores:
+El diseño separa la representación de la imagen del clasificador y de la infraestructura federada. El protocolo binario usa ABCD + GLCM, un backbone CNN preentrenado y la fusión de ambas representaciones:
 
 | Extractor | Características | Parámetros de regresión logística binaria |
 |---|---:|---:|
 | ABCD + GLCM | 11 | 12 |
-| ResNet18 | 512 | 513 |
-| Fusion | 523 | 524 |
+| ResNet18 (predeterminado) | 512 | 513 |
+| DenseNet201 | 1920 | 1921 |
+| Fusion | 11 + dimensión CNN | 12 + dimensión CNN |
 
 El número de parámetros incluye los coeficientes y el término independiente del clasificador binario. El extractor permanece fijo; únicamente se entrena y federa el clasificador. Las dimensiones de deep y fusion se derivan de las características efectivamente generadas.
 
-Las particiones experimentales se agrupan por `lesion_id`. El detalle del clasificador, protocolo y límites de las referencias está en la [documentación metodológica](docs/methodology/README.md) y la [bibliografía anotada](docs/references/README.md).
+Las particiones experimentales se agrupan por `lesion_id`. El clasificador `logistic_sgd` mantiene los cuatro escenarios federados; `logistic_lbfgs` y `svm_rbf`, con parámetros iniciales de Sonune et al. (2026), se comparan solo en escenarios centralizados. No se simula su federación con el agregador lineal. La [guía de ejecución](docs/methodology/configurable_backbones_classifiers.md) detalla parámetros, cachés y comandos.
 
 ## 4. Estado actual de la implementación
 
@@ -98,6 +100,7 @@ Las demás referencias y las notas de lectura están en [bibliografía complemen
 - [Métodos de clasificación](docs/methodology/classification_methods.md)
 - [Extractores y cachés](docs/methodology/feature_extractors.md)
 - [Clasificadores e hiperparámetros](docs/methodology/classifier_selection.md)
+- [Backbones y clasificadores configurables](docs/methodology/configurable_backbones_classifiers.md)
 - [Configuración del experimento de referencia](docs/methodology/experiment_configuration.md)
 - [Protocolo experimental](docs/methodology/experimental_protocol.md)
 - [Arquitectura federada y privacidad](docs/methodology/federated_architecture.md)

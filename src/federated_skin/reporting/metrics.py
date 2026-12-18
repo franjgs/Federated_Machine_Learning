@@ -6,7 +6,8 @@ from typing import Any, Sequence
 
 import numpy as np
 from sklearn.metrics import (
-    balanced_accuracy_score, confusion_matrix, f1_score, precision_score, roc_auc_score,
+    auc, balanced_accuracy_score, confusion_matrix, f1_score, precision_recall_curve,
+    precision_score, roc_auc_score,
 )
 
 
@@ -41,6 +42,13 @@ def classification_metrics(
                 result["auc_roc"] = float(roc_auc_score(truth, scores))
             except ValueError:
                 result["auc_roc"] = None
+            try:
+                precision, recall, _ = precision_recall_curve(
+                    truth == label_list[1], scores,
+                )
+                result["pr_auc"] = float(auc(recall, precision))
+            except ValueError:
+                result["pr_auc"] = None
     return result
 
 

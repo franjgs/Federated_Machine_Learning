@@ -41,6 +41,12 @@ pool 6.467, validación 989 y test 1.986. Se mantuvieron juntas las imágenes de
 cada lesión y se verificó ausencia de solapamiento entre particiones. La seed
 contiene las siete etiquetas HAM10000. Cada ronda asigna hasta 80 imágenes
 distintas entre sus clientes; puede haber imágenes repetidas entre rondas.
+El JSON original registra la unión de 699 `image_id` vistos por clientes, pero
+no conserva la asignación de cada imagen por ronda/cliente. La traza
+`client_assignments.csv` reconstruye esa asignación usando el pool en su orden
+versionado, `MobileFleetSimulator`, seed 42 y los parámetros anteriores. Su
+unión coincide exactamente con los 699 IDs del JSON original; las pruebas
+regeneran y comparan las 800 filas de la traza.
 
 La caché handcrafted legacy no tenía manifiesto ni causas de fallo; para esta
 referencia se regeneró solamente esa representación, obteniendo 9.928 filas
